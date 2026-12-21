@@ -1,9 +1,6 @@
-import { Text, View } from "react-native";
+import { StatsDemo } from "./stats-demo";
+import { runOnJsThread } from "./stats-legacy";
 
 export function RuntimeSlow() {
-  return (
-    <View style={{ padding: 16 }}>
-      <Text>Runtime: bản chậm</Text>
-    </View>
-  );
+  return <StatsDemo compute={runOnJsThread} />;
 }
