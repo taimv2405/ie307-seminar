@@ -1,0 +1,5 @@
+Session: 20261221_160052_160
+Source: first current-state section in local battery_begin.txt and battery_end.txt; original dumps retained locally and excluded from Git.
+Begin: level=100/100, temperature=348 (tenths of degree Celsius; 34.8 C), USB powered=true, status=5 (full).
+End: level=100/100, temperature=348 (tenths of degree Celsius; 34.8 C), USB powered=true, status=5 (full).
+Battery temperature only, not CPU or SoC thermal state. No historical reconstruction of A0 conditions.

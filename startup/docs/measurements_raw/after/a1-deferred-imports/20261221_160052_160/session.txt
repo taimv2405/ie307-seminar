@@ -1,0 +1,6 @@
+﻿Branch=feat/startup-a1-deferred-imports
+Package=com.ie307.startup.after
+Device=R5CY817B9HP
+LocalApkSHA256=706AC8C03ED87416A9DF6DFD72DBFF27DCD06851A8AEA149AB96AF6545FF2EDA
+LocalApkBytes=101073339
+InstalledPaths=package:/data/app/~~XDjFhnLzJ6eaNr2ZjMuTTA==/com.ie307.startup.after-pNmAIQ1L_cWOs3E0zJtQcA==/base.apk

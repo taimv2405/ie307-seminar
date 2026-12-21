@@ -8,7 +8,7 @@ import "react-native-reanimated";
 import "expo-image";
 import "expo-font";
 import "expo-constants";
-import "expo-device";
+// A1: expo-device import is requested after the TTI proxy via deferredImports.ts.
 import "expo-linking";
 import "expo-web-browser";
 import "expo-status-bar";

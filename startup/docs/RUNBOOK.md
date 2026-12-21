@@ -177,6 +177,18 @@ Logcat -d đọc lại buffer log sau launch, vẫn giữ timestamp epoch gốc.
 
 ---
 
+### Đo riêng A1 — deferred expo-device
+
+Build và cài APK release A1 mới vào cùng thiết bị, dùng cùng thiết lập build/ABI như A0. Có thể đo thăm dò khi còn bất định về phụ thuộc gián tiếp (xem PROGRESS.md); không coi đó là bằng chứng module thực sự được evaluate muộn. Nếu phát hiện đường eager import khác, dừng A1. Kiểm tra UI/scroll trước khi đo; giữ điều kiện giống A0. Từ `startup/after` chạy:
+
+```powershell
+& ..\docs\measure-a1.ps1
+```
+
+Script riêng giữ 1 lần validation + 10 cold start, đợi 8 giây và nghỉ 3 giây, không thay script Before/A0. Yêu cầu đúng PID, COLD, thứ tự START ≤ TTFR ≤ TTI ≤ DONE, đúng một DONE cho expo-device, không FAILED. Ghi `DeferredDone` (từ START) và `AfterTTI` (từ TTI), local APK SHA-256/size và battery snapshots. Không coi DONE là bằng chứng module chưa từng được nạp trước TTI. So sánh TTFR/TTI với A0 (290/312 ms median); chưa kết luận tối ưu từ code. Script đã chạy thành công trong phiên A1 20261221_160052_160 (10/10). Giữ nguyên script này như bằng chứng lịch sử; không dùng lại cách xuất toàn bộ dumpsys battery cho các phiên sau, vì Samsung dump chứa dữ liệu riêng tư không liên quan. Chỉ ghi các trường pin/nhiệt độ/trạng thái nguồn cần thiết. Hai bản dump gốc của A1 giữ local, được ignore, chỉ stage battery_summary.txt. Nếu lỗi, giữ log và dừng, không bỏ run hoặc trộn phiên.
+
+---
+
 ## 6. Tính kết quả từ log (PowerShell)
 
 Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.

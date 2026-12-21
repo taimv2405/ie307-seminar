@@ -80,4 +80,26 @@ Xem `startup/CLAUDE.md`.
 ## A0.2 review (2026-12-21)
 
 - Before frozen at `3491d29` / `startup-baseline-v1`; After control committed at `1192f99`, independently confirmed by workspace Git status. Earlier pending statements are historical.
-- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented yet.
+- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented at A0.
+
+## A1.2 independent review (2026-12-21)
+
+- Branch `feat/startup-a1-deferred-imports` at `ed987ab`; parent control and frozen Before tag unchanged. A1 implementation is uncommitted.
+- ChatGPT corrected Claude's helper: only `expo-device` is requested, once per JS module lifetime, in a subsequent timer after the existing TTI log. One DONE or FAILED marker; false result on import failure. Other 12 imports, workload, splash, TTFR/TTI logic and FlatList unchanged. No package/config changes observed in Git status.
+- Independent `npx tsc --noEmit`: exit 0; `npm run lint`: exit 0, 0 errors, 6 warnings (4 inherited plus 2 in unused `useEffectOnce.ts`). Unused `src/perf/index.ts` and `src/perf/useEffectOnce.ts` are untracked, not in the application import path; do not stage them. Removal requires explicit permission.
+- Direct app source search finds no other expo-device import, but connector blocks node_modules inspection. Indirect eager evaluation is not independently established; do not infer actual deferred evaluation merely from DONE. Obtain installed dependency evidence before claiming A1 is a validated technique. No native code splitting claim.
+- A1-specific measurement script `startup/docs/measure-a1.ps1` prepared, not run on PowerShell/device. Requires cold launch, matching newly started PID, exactly one DONE and no FAILED, same 8s/3s protocol, 1 validation + 10 measured runs. Captures local APK hash/size and battery snapshots; does not prove installed APK bytes match.
+- Status: source corrected, static checks PASS with warnings; release/functional/benchmark validation remains pending.
+
+## A1.2 dependency review follow-up
+
+- Claude reported no alternate eager path, but supplied neither exact dependency source excerpts nor a traversal/search of installed dependencies. Searching `Device.` in application code and absence of `sideEffects` do not establish evaluation behavior. Public Expo source on main reads device constants at module scope, contradicting the blanket claim that native access occurs only when the consumer reads an API; exact installed SDK 58 version could not be independently fetched/read. Lockfile search for the exact dependency key `"expo-device"` yields only the root declaration at line 14 (useful but not proof of runtime graph).
+- Independent decision: permit an exploratory A1 release build and cold-start measurement as the smallest scoped experiment. Record the dependency/evaluation uncertainty and do not label actual module evaluation as proven or interpret a small median difference causally. If local inspection finds an alternate eager path, mark A1 ineffective/blocked rather than treating import completion as deferred evaluation. No further source changes in this review.
+
+## A1 measurement review — 2026-12-21
+
+- Session `measurements_raw/after/a1-deferred-imports/20261221_160052_160`: all 11 launches cold/ok, fresh PIDs, correct marker order and exactly one DONE with no FAILED; all 10 measured CSV rows independently match raw timestamps.
+- Median TTFR 284.5 ms (−1.90% vs A0), TTI 310 ms (−0.64%); mean TTFR 283.5 ms and TTI 312.4 ms are slightly higher than A0. DONE − TTI median 9 ms, range 4–19 ms. See MEASUREMENTS.md for all runs, limits and artifact details. Exploratory measurement complete, benefit inconclusive; no unconditional retention of A1 in final optimized app.
+- Battery 100%, 34.8 °C at both endpoints, USB powered and full; original Samsung dumps retain private data locally, ignored by session .gitignore; only battery_summary.txt is intended for shared repository. Future scripts must collect only relevant fields. Preserve the original A1 script and logs as historical evidence; do not reuse full battery dump for future sessions.
+- Next: archive A1 on its experiment branch without pushing or changing A0/Before. Stage only the reviewed A1 source, measurement script, docs and allowed session files; exclude unused perf/index.ts and perf/useEffectOnce.ts, .ai-bridge, full battery dumps and build outputs. Record actual commit. Start A2 independently from A0 (ed987ab), not A1; defer the same 500,000-iteration synchronous workload rather than remove it. Source/marker behavior to be reviewed before A2 measurement.
+- A1 archive commit not yet made.

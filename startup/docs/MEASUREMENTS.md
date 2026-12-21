@@ -6,6 +6,7 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
 | 2 | A0 After Control | Chưa tối ưu | 290 | 312 | Chưa xác minh | Cùng thiết bị theo protocol | 2026-12-21 | 10/10 hợp lệ; TTFR 252–304, TTI 274–348 |
+| 3 | A1 Deferred import (expo-device) | Yêu cầu import sau TTI | 284.5 | 310 | Chưa xác minh | Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 266–316, TTI 304–339; hiệu quả chưa rõ |
 
 ## Baseline — Cold start (2026-12-21)
 
@@ -79,3 +80,35 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | TTI − TTFR | 24.5 | 27.9 | 21 | 44 |
 
 TTFR median +0.5 ms, TTI −2 ms versus Before; descriptive only. A0 is the comparison reference for independent optimization branches. TTFR/TTI remain proxies.
+
+## A1 — Deferred import of expo-device (2026-12-21)
+
+- Session: [20261221_160052_160](measurements_raw/after/a1-deferred-imports/20261221_160052_160/). Source branch `feat/startup-a1-deferred-imports` based on `ed987ab`; source implementation was uncommitted during measurement.
+- All 11 launches (including Run 0 validation) report COLD/ok with distinct new app PIDs. START ≤ process start ≤ TTFR ≤ TTI ≤ DONE, exactly one matching expo-device DONE per launch and no FAILED marker. Independently recomputed all 10 rows from epoch logs; CSV matches 10/10. No runs dropped.
+- Validation Run 0: TTFR 309 ms, TTI 339 ms, DONE 356 ms, after-TTI 17 ms, TotalTime 323 ms. Excluded from statistics.
+- Local APK SHA-256: `706AC8C03ED87416A9DF6DFD72DBFF27DCD06851A8AEA149AB96AF6545FF2EDA`; 101,073,339 bytes. Installed package path recorded, not installed APK hash; ABI, Hermes/bundle size and exact APK-to-source provenance not independently established.
+- Battery snapshots: 100%, 34.8 °C, USB connected/full at start and end. See [minimal battery summary](measurements_raw/after/a1-deferred-imports/20261221_160052_160/battery_summary.txt); full Samsung dumps contain unrelated private data, retained locally and ignored by Git. Battery temperature is not SoC temperature; A0 conditions remain unknown.
+
+| Run | TTFR (ms) | TTI (ms) | DONE from START (ms) | DONE − TTI (ms) | TotalTime (ms) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 289 | 312 | 320 | 8 | 318 |
+| 2 | 273 | 314 | 333 | 19 | 285 |
+| 3 | 266 | 310 | 315 | 5 | 317 |
+| 4 | 286 | 308 | 315 | 7 | 312 |
+| 5 | 267 | 311 | 315 | 4 | 317 |
+| 6 | 285 | 307 | 319 | 12 | 312 |
+| 7 | 316 | 339 | 349 | 10 | 345 |
+| 8 | 282 | 304 | 316 | 12 | 313 |
+| 9 | 287 | 309 | 313 | 4 | 316 |
+| 10 | 284 | 310 | 320 | 10 | 314 |
+
+| Metric | Median | Mean | Min | Max |
+|---|---:|---:|---:|---:|
+| TTFR | 284.5 | 283.5 | 266 | 316 |
+| TTI | 310 | 312.4 | 304 | 339 |
+| DONE from START | 317.5 | 321.5 | 313 | 349 |
+| DONE − TTI | 9 | 9.1 | 4 | 19 |
+| TTI − TTFR | 23 | 28.9 | 22 | 44 |
+| TotalTime | 315 | 314.9 | 285 | 345 |
+
+Compared with A0: TTFR median −5.5 ms (−1.90%), TTI median −2 ms (−0.64%), TotalTime median −8.5 ms (−2.63%). TTFR mean +1 ms, TTI mean +2 ms. Ranges overlap substantially, conditions at A0 not known and only one session per arm. Descriptive result only; no claim of statistical significance or causal benefit. DONE establishes completion of the requested import after the TTI proxy, not absence of alternate earlier evaluation or proof of actual UI interactivity. **Conclusion: exploratory experiment complete; startup benefit inconclusive. Do not automatically retain A1 in combined optimization.** Functional scroll smoke test not independently observed.

@@ -1,0 +1,4 @@
+# Original Samsung dumps contain unrelated private device information.
+# Retain locally, never stage; tracked battery_summary.txt is the minimal extract.
+/battery_begin.txt
+/battery_end.txt
