@@ -6,7 +6,7 @@
 | **Giai đoạn 2: Xây kịch bản app nặng** | Đã hoàn thành | Scaffold heavy app: `_layout.tsx` có 13 side-effect imports + 500k loop; `index.tsx` FlatList 500 items + nested text; log `[PERF] TTFR`/`[PERF] TTI`. Type check pass; không thêm runtime dependency. |
 | **Giai đoạn 3: Phân tích và tìm điểm nghẽn** | PASS — frozen | Before 3491d29, tag startup-baseline-v1; A1.0 analysis reviewed with corrections. |
 | **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | Final validation PASS | A4 selected; paired Before → A4 TTFR 292.5 → 227 ms; TTI 320 → 259.5 ms; 10/10 pairs. |
-| **Giai đoạn 5: Đánh giá, báo cáo và demo** | Chưa bắt đầu | |
+| **Giai đoạn 5: Đánh giá, báo cáo và demo** | Đang thực hiện | Final Validation đã commit `8ae7aee`; đã có FINAL_REPORT.md và DEMO.md; chờ video thực tế và tích hợp nhóm. |
 
 ## Quyết định đã chốt
 
@@ -28,9 +28,9 @@
 
 ## Việc tiếp theo
 
-1. Hoàn thiện metadata APK/ABI và điều kiện đo A0 nếu có bằng chứng.
-2. Commit raw A0 và tài liệu; tạo nhánh A1 riêng từ control.
-3. Thử một kỹ thuật deferred imports, giữ workload và kiểm tra readiness.
+1. Quay và kiểm tra video Before/A4 ngoài benchmark theo DEMO.md.
+2. Bàn giao FINAL_REPORT.md và số liệu chính thức để tích hợp PDF/LaTeX và PPTX.
+3. Commit tài liệu bàn giao sau review; phối hợp merge theo quy trình nhóm, không tự merge/push khi chưa xác nhận.
 
 ## Quy tắc về package
 
@@ -111,4 +111,5 @@ Xem `startup/CLAUDE.md`.
 - Decision rule before results: both TTFR and TTI medians lower for A4, majority of within-pair comparisons lower for both metrics (ties not wins), all valid runs and operator-reported viewport/scroll smoke pass. Report actual paired differences and counts incl. losses/ties, ranges and battery variation; no statistical significance assertion. If not met or visible regression, revisit A3 or retest conditions. A3 and A0 not included in this pragmatic paired repeat because their After APKs share package and may need rebuilds; their prior independent sessions remain descriptive, so this cannot confirm A4's incremental advantage over A3 under matched conditions. No proof of actual input latency; DONE remains separate measure.
 - Final validation session `measurements_raw/final-validation/20261221_191431_975`: independent marker/launch audit confirms all 22 COLD/ok launches with distinct PIDs, valid marker order, alternating sequence and 20/20 CSV match; all 11 A4 sums correct. APK identity records match at both endpoints; 99% battery USB and 35.8–36.2°C. Operator smoke pass; no independent visual/input-latency verification.
 - Final paired medians Before → A4: TTFR 292.5 → 227 ms (−22.39%), TTI 320 → 259.5 ms (−18.91%), TotalTime 322.5 → 244.5 ms (−24.19%); each 10 wins, 0 losses, 0 ties. A4 DONE median 306 ms, DONE−TTI 50.5 ms. PASS by predeclared practical criteria; A4 selected for seminar. Earlier exploratory values remain separate; no statistical significance or genuine input-latency claim. Final validation data and limitations recorded in MEASUREMENTS.md.
-- Next: archive final validation evidence/script/docs, prepare demo and report, then integrate following team workflow. No final commit/tag/merge/push yet.
+- Final Validation archive independently confirmed at `8ae7aee` on `feat/startup-final-validation`; tracked tree clean at start of report session. `.ai-bridge/` and `graphify-out/` remain untracked.
+- Phase 5: prepared FINAL_REPORT.md and DEMO.md using the paired results, verified Expo/React/RN lockfile versions and current A4 source; clarified proxies and historical limitations. No runtime source, dependencies, build configuration or raw measurement changes; no fresh build/benchmark. Actual recording, group PDF/LaTeX/PPTX and team integration remain pending. No merge/push performed.

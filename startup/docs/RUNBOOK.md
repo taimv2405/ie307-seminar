@@ -208,7 +208,7 @@ Script giữ 1 validation + 10 cold start, 8s/3s, COLD/new PID, START/process/TT
 Trên nhánh `feat/startup-final-validation`, giữ nguyên APK Before và A4 đã đo (hai package khác nhau). Không build lại nếu hash APK đang cài đúng; script bắt buộc khớp SHA256 đã ghi trong lịch sử, kiểm tra lại cuối phiên. Nếu không khớp hoặc không đọc được, dừng để xác minh, không bỏ kiểm tra. Mở cả hai app, xem viewport, cuộn ngay sau startup, cuộn nhanh và trở về đầu; chỉ tiếp tục nếu cả hai hoạt động đúng. Giữ cùng mức pin, USB, độ sáng/font scale, màn hình mở khóa, chế độ điện năng và app nền; nghỉ cho máy ổn định, không tương tác hoặc quay video trong phiên.
 
 ```powershell
-cd D:\d
+# Chạy từ root repository (thư mục chứa README.md).
 & .\startup\docs\measure-final.ps1 -UiSmokePassed
 ```
 
@@ -218,7 +218,7 @@ Một cặp validation không tính + mười cặp đo chính thức, 5 cặp B
 
 ## 6. Tính kết quả từ log (PowerShell)
 
-Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.
+Block dưới chỉ dành cho phiên đo đơn có 10 dòng CSV (không dùng cho Final Validation 20 dòng; xem bảng theo cặp trong MEASUREMENTS.md). Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.
 
 ```powershell
 $results = @(Import-Csv (Join-Path $OUTDIR "results.csv"))
@@ -247,7 +247,7 @@ Không dùng `run_0.txt` trong thống kê. Không dùng TotalTime của `am sta
 
 ---
 
-## 7. Ghi kết quả vào startup/before/docs/MEASUREMENTS.md
+## 7. Ghi kết quả vào startup/docs/MEASUREMENTS.md
 
 Ví dụ minh họa cách ghi bảng (số liệu giả định).
 
@@ -302,7 +302,7 @@ git diff --stat package.json package-lock.json
 
 | Vấn đề | Giải pháp |
 |--------|-----------|
-| `[PERF]` không xuất hiện trong release build | Dùng `adb shell screenrecord` quay màn hình, đếm frame thủ công. Ghi rõ trong báo cáo. |
+| `[PERF]` không xuất hiện trong release build | Dừng benchmark để xác minh instrumentation và APK; screenrecord chỉ dùng minh họa hoặc phép đo khác có phương pháp riêng, không thay thế marker TTFR/TTI. |
 | Dòng `START` không tìm thấy | Thử tag `ActivityManager:I` thay vì `ActivityTaskManager:I`. Xem `adb logcat -v epoch` thô để tìm tag đúng. |
 | Build fail `expo run:android` | Chạy kiểm tra lỗi cụ thể; tránh prebuild --clean vì sẽ mất cấu hình native cục bộ. |
 | ADB không thấy device | chạy `adb kill-server`, sau đó `adb start-server`; kiểm tra USB debugging. |
@@ -322,4 +322,5 @@ git diff --stat package.json package-lock.json
 - [ ] 10 lần đo baseline, có file thô trong `startup/docs/measurements_raw/before/`
 - [ ] `startup/docs/MEASUREMENTS.md` có trung vị, min, max
 - [ ] Mỗi kỹ thuật tối ưu trên nhánh git riêng
-- [ ] Video demo before/after (screenrecord)
+- [ ] Video demo before/after (xem [DEMO.md](DEMO.md); quay riêng ngoài benchmark)
+- [ ] Bàn giao nội dung báo cáo [FINAL_REPORT.md](FINAL_REPORT.md) và số liệu paired Final Validation cho nhóm trưởng.

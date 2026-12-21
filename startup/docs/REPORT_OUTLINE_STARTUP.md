@@ -1,5 +1,7 @@
 # Khung báo cáo phần Startup-Time (Seminar IE307)
 
+> **Khung kế hoạch lịch sử:** sử dụng [FINAL_REPORT.md](FINAL_REPORT.md) làm nội dung báo cáo hiện hành và [DEMO.md](DEMO.md) để quay demo. Không dùng định nghĩa TTI, kỹ thuật dự kiến hoặc phương pháp thay thế trong khung cũ làm mô tả phép đo chính thức.
+
 Theo yêu cầu trong README của môn IE307 (cần đối chiếu lại các đề mục với README). Mỗi thành viên viết một phần độc lập; phần dưới đây là mẫu cho startup-time, có thể làm mẫu cho các phần khác.
 
 ## 1. Giới thiệu đề tài
