@@ -1,0 +1,8 @@
+﻿  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  status: 5
+  level: 99
+  scale: 100
+  temperature: 361

@@ -1,0 +1,38 @@
+﻿--------- beginning of system
+         1797827793.230  2908  6707 W ActivityTaskManager: callingPackage for (uid=2000, pid=13363) has no WPC
+         1797827793.235  2908  6707 I ActivityTaskManager: Add Task{2e1a265 #1524 type=standard A=10495:com.ie307.startup.before} to hidden list because adding Task{c3b8e8 #1525 type=standard A=10495:com.ie307.startup.before}
+         1797827793.235  2908  6707 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797827793.251  2908  3039 I ActivityManager: Start proc 13396:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797827793.254  2908  4470 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797827793.275  2908  7096 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797827793.399 13396 13416 I ReactNativeJS: Running "main"
+         1797827793.549 13396 13416 I ReactNativeJS: [PERF] TTFR
+         1797827793.570 13396 13416 I ReactNativeJS: [PERF] TTI
+         1797827793.570  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=387775766661236 info=TransitionInfo{80df84e a=ActivityRecord{68456971 u0 com.ie307.startup.before/.MainActivity t1525} r=null d=true}
+         1797827793.571  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +340ms
+         1797827793.626  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797827793.627  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797827793.839  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797827793.840  2908  6861 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797827794.682  2908  3038 I ActivityManager: Changes in 10117 10 to 10, 0 to 384
+         1797827794.685  2908  6861 I ActivityManager: Changes in 10117 10 to 10, 384 to 128
+         1797827794.710  2908  3039 I ActivityManager: Start proc 13450:com.samsung.android.samsungpositioning/5017 for content provider {com.samsung.android.samsungpositioning/com.samsung.android.samsungpositioning.presentation.PathHistoryProvider}
+         1797827794.742  2908  6861 I ActivityManager: Changes in 5017 20 to 19, 0 to 384
+         1797827794.790  2908  6709 I ActivityManager: Changes in 5017 19 to 10, 384 to 128
+         1797827794.831  2908  6709 I ActivityManager: Changes in 5017 10 to 8, 128 to 384
+         1797827794.861  2908  6709 I ActivityManager: Changes in 5017 10 to 10, 384 to 128
+         1797827794.864  2908  6709 I ActivityManager: Changes in 5017 10 to 8, 128 to 384
+         1797827794.874  2908  7096 I ActivityManager: Changes in 5017 10 to 10, 384 to 128
+         1797827795.757  2908  3038 I ActivityManager: Changes in 99365 19 to 19, 0 to 384
+         1797827795.757  2908  3038 I ActivityManager: Changes in 10367 19 to 11, 0 to 384
+         1797827795.784  2908  6861 I ActivityManager: Changes in 99365 19 to 19, 384 to 0
+         1797827795.784  2908  6861 I ActivityManager: Changes in 10367 10 to 19, 384 to 0
+         1797827796.147  2908  6709 I ActivityManager: Changes in 10100 6 to 5, 384 to 440
+         1797827796.258  2908  6709 I ActivityManager: Changes in 10121 19 to 5, 0 to 400
+         1797827796.270  2908  6709 I ActivityManager: Changes in 10124 19 to 5, 0 to 400
+         1797827796.294  2908  4470 I ActivityManager: Changes in 10356 19 to 5, 0 to 400
+         1797827796.451  2908  4470 I ActivityManager: Changes in 10073 10 to 5, 256 to 400
+         1797827798.327  2908  3302 I ActivityManager: Changes in 10360 10 to 10, 128 to 0
+         1797827799.637  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
+         1797827800.878  2908  3037 I ActivityManager: Changes in 5017 10 to 15, 128 to 256

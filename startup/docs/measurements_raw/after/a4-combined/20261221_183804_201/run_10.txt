@@ -1,0 +1,35 @@
+﻿--------- beginning of system
+         1797853201.734  2908  3673 W ActivityTaskManager: callingPackage for (uid=2000, pid=493) has no WPC
+         1797853201.741  2908  3673 I ActivityTaskManager: Add Task{80f60b0 #1631 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{b281248 #1632 type=standard A=10497:com.ie307.startup.after}
+         1797853201.741  2908  3673 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797853201.758  2908  3668 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797853201.759  2908  3039 I ActivityManager: Start proc 506:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797853201.776  2908  6848 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797853201.890   506   527 I ReactNativeJS: Running "main"
+         1797853201.958   506   527 I ReactNativeJS: [PERF] TTFR
+         1797853201.971  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=412650407674455 info=TransitionInfo{754ae0a a=ActivityRecord{89652069 u0 com.ie307.startup.after/.MainActivity t1632} r=null d=true}
+         1797853201.972  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +236ms
+         1797853201.985   506   527 I ReactNativeJS: [PERF] TTI
+         1797853202.029   506   527 I ReactNativeJS: [PERF] DEFERRED_COMPUTE_DONE: sum=574.5875411371776
+         1797853202.125  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797853202.126  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797853205.771  2908  3038 I ActivityManager: Changes in 10363 16 to 11, 0 to 384
+         1797853205.771  2908  3038 I ActivityManager: Changes in 10117 10 to 10, 256 to 384
+         1797853205.775  2908  3282 I ActivityManager: Changes in 10363 11 to 16, 384 to 0
+         1797853205.778  2908  3038 I ActivityManager: Changes in 10082 10 to 10, 256 to 384
+         1797853205.779  2908  3282 I ActivityManager: Changes in 10117 10 to 10, 384 to 256
+         1797853205.786  2908  3282 I ActivityManager: Changes in 10082 10 to 10, 384 to 256
+         1797853205.860  2908  3038 I ActivityManager: Changes in 10117 10 to 10, 256 to 384
+         1797853205.862  2908  6861 I ActivityManager: Changes in 10117 10 to 10, 384 to 256
+         1797853205.863  2908  3673 I ActivityManager: Changes in 10117 10 to 5, 256 to 400
+         1797853205.888  2908  3039 I ActivityManager: Start proc 583:com.sec.android.app.shealth/u0a358 for broadcast {com.sec.android.app.shealth/com.samsung.android.app.shealth.insights.controller.RuneStoneConditionController}
+         1797853205.908  2908  3680 I ActivityManager: Changes in 10358 20 to 19, 0 to 384
+         1797853206.070  2908  3039 I ActivityManager: Start proc 690:com.sec.android.app.shealth:remote/u0a358 for content provider {com.sec.android.app.shealth/com.samsung.android.sdk.healthdata.privileged.util.RemotePreferenceProvider}
+         1797853206.154  2908  3673 I ActivityManager: Changes in 10358 10 to 19, 384 to 0
+         1797853206.154  2908  3039 I ActivityManager: Start proc 755:com.samsung.android.statsd/1000 for broadcast {com.samsung.android.statsd/com.samsung.android.statsd.RunestoneTpoReceiver}
+         1797853206.163  2908  3673 I ActivityManager: Changes in 10121 19 to 10, 0 to 384
+         1797853206.165  2908  3673 I ActivityManager: Changes in 10121 10 to 19, 384 to 0
+         1797853206.179  2908  3673 I ActivityManager: Changes in 10121 19 to 10, 0 to 384
+         1797853206.180  2908  6848 I ActivityManager: Changes in 10121 10 to 19, 384 to 0
+         1797853208.144  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

@@ -1,0 +1,40 @@
+﻿--------- beginning of system
+         1797855343.505  2908  3671 W ActivityTaskManager: callingPackage for (uid=2000, pid=14376) has no WPC
+         1797855343.512  2908  3671 I ActivityTaskManager: Add Task{266f6a0 #1642 type=standard A=10495:com.ie307.startup.before} to hidden list because adding Task{4dc2e12 #1643 type=standard A=10495:com.ie307.startup.before}
+         1797855343.512  2908  3671 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797855343.528  2908  3039 I ActivityManager: Start proc 14396:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797855343.529  2908  6707 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797855343.545  2908  6862 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797855343.656 14396 14434 I ReactNativeJS: Running "main"
+         1797855343.800 14396 14434 I ReactNativeJS: [PERF] TTFR
+         1797855343.823 14396 14434 I ReactNativeJS: [PERF] TTI
+         1797855343.824  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=414792260283847 info=TransitionInfo{bcdffaf a=ActivityRecord{171176007 u0 com.ie307.startup.before/.MainActivity t1643} r=null d=true}
+         1797855343.825  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +317ms
+         1797855343.912  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797855343.913  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797855344.972  2908  3039 I ActivityManager: Start proc 14464:com.alibaba.aliexpresshd/u0a492 for service {com.alibaba.aliexpresshd/com.taobao.accs.data.MsgDistributeService}
+         1797855344.999  2908  3671 I ActivityManager: Changes in 10492 19 to 19, 0 to 384
+         1797855345.161  2908  3671 W ActivityManager: Unable to start service Intent { act=mtopsdk.xstate.aidl.IXState cat=[android.intent.category.DEFAULT] xflg=0x4 pkg=com.alibaba.aliexpresshd cmp=com.alibaba.aliexpresshd/mtopsdk.xstate.XStateService } U=0: not found
+         1797855345.183  2908  7096 I ActivityManager: Changes in 10492 10 to 19, 384 to 0
+         1797855345.208  2908  6708 I ActivityManager: Changes in 10492 19 to 10, 0 to 384
+         1797855345.209  2908  7096 I ActivityManager: Changes in 10492 10 to 19, 384 to 0
+         1797855345.226  2908  6708 W ActivityManager: Unable to start service Intent { act=com.tencent.soter.soterserver.ISoterService xflg=0x4 pkg=com.tencent.soter.soterserver } U=0: not found
+         1797855345.231  2908  7096 W ActivityManager: Unable to start service Intent { act=com.tencent.soter.soterserver.ISoterService xflg=0x4 pkg=com.tencent.soter.soterserver } U=0: not found
+         1797855345.624  2908  6708 E ActivityManager: Activity Manager Crash. UID:10492 PID:14646 TRANS:1598246212
+         1797855345.624  2908  6708 E ActivityManager: java.lang.ArrayIndexOutOfBoundsException: length=0; index=0
+         1797855345.624  2908  6708 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onShellCommand(qb/113256164 a4c362bad093560f90ddc1893b7ae48205fac5fb0b726538c3df7e67575d3449:42)
+         1797855345.624  2908  6708 E ActivityManager: 	at android.os.Binder.shellCommand(Binder.java:1219)
+         1797855345.624  2908  6708 E ActivityManager: 	at android.os.Binder.onTransact(Binder.java:987)
+         1797855345.624  2908  6708 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:6050)
+         1797855345.624  2908  6708 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(qb/113256164 a4c362bad093560f90ddc1893b7ae48205fac5fb0b726538c3df7e67575d3449:426)
+         1797855345.624  2908  6708 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1514)
+         1797855345.624  2908  6708 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1454)
+         1797855346.385  2908  3038 I ActivityManager: Changes in 10492 19 to 11, 0 to 384
+         1797855346.395  2908  3671 I ActivityManager: Changes in 10348 19 to 11, 0 to 384
+         1797855346.398  2908  3671 I ActivityManager: Changes in 10492 11 to 19, 384 to 0
+         1797855346.398  2908  3671 I ActivityManager: Changes in 10348 11 to 19, 384 to 0
+         1797855346.549  2908  3039 I ActivityManager: Start proc 14783:com.alibaba.aliexpresshd:sandboxed_privilege_process0/u0a492 for service {com.alibaba.aliexpresshd/com.taobao.uc.service.SandboxedPrivilegedProcessService0}
+         1797855346.567  2908  7096 I ActivityManager: Changes in 10492 19 to 19, 0 to 384
+         1797855346.603  2908  7096 I ActivityManager: Changes in 10492 10 to 19, 384 to 0
+         1797855349.946  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

@@ -1,0 +1,7 @@
+﻿Starting: Intent { cmp=com.ie307.startup.before/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.ie307.startup.before/.MainActivity
+TotalTime: 315
+WaitTime: 318
+Complete

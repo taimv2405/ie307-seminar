@@ -1,0 +1,28 @@
+﻿--------- beginning of system
+         1797848087.181  2908  6848 W ActivityTaskManager: callingPackage for (uid=2000, pid=32216) has no WPC
+         1797848087.186  2908  6848 I ActivityTaskManager: Add Task{566f905 #1599 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{c45eb10 #1600 type=standard A=10497:com.ie307.startup.after}
+         1797848087.186  2908  6848 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797848087.203  2908  3039 I ActivityManager: Start proc 32240:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797848087.206  2908  2993 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797848087.220  2908  7096 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797848087.335 32240 32330 I ReactNativeJS: Running "main"
+         1797848087.431 32240 32330 I ReactNativeJS: [PERF] TTFR
+         1797848087.443  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=407535880486771 info=TransitionInfo{a7204d5 a=ActivityRecord{23401427 u0 com.ie307.startup.after/.MainActivity t1600} r=null d=true}
+         1797848087.444  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +262ms
+         1797848087.458 32240 32330 I ReactNativeJS: [PERF] TTI
+         1797848087.587  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797848087.588  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797848089.723  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797848089.725  2908  6607 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797848091.463  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797848091.465  2908  2993 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797848093.609  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
+         1797848094.389  2908  3038 I ActivityManager: Changes in 10367 10 to 10, 0 to 384
+         1797848094.415  2908  6869 I ActivityManager: Changes in 10367 10 to 10, 384 to 0
+         1797848094.896  2908  6607 I ActivityManager: Changes in 10360 16 to 16, 0 to 128
+         1797848094.940  2908  3038 I ActivityManager: Changes in 10360 16 to 11, 128 to 384
+         1797848094.977  2908  6783 I ActivityManager: Changes in 10360 11 to 16, 384 to 128
+         1797848094.993  2908  6607 I ActivityManager: Background started FGS: Allowed [callingPackage: com.facebook.orca; callingUid: 10360; uidState: CAC ; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.facebook.orca/com.facebook.advancedcryptotransport.api.impl.service.AdvancedCryptoTransportNotificationService (has extras) }; code:UNKNOWN; tempAllowListReason:<com.facebook.orca,reasonCode:UNKNOWN,duration:20000,callingUid:10082>; allowWiu:-1; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+         1797848094.993  2908  6607 I ActivityManager: Changes in 10360 16 to 4, 128 to 440
+         1797848094.998  2908  6607 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.facebook.orca/com.facebook.advancedcryptotransport.api.impl.service.AdvancedCryptoTransportNotificationService

@@ -1,0 +1,22 @@
+﻿--------- beginning of system
+         1797827852.082  2908  3671 W ActivityTaskManager: callingPackage for (uid=2000, pid=14152) has no WPC
+         1797827852.089  2908  3671 I ActivityTaskManager: Add Task{f1418a4 #1529 type=standard A=10495:com.ie307.startup.before} to hidden list because adding Task{8b96aa #1530 type=standard A=10495:com.ie307.startup.before}
+         1797827852.090  2908  3671 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797827852.106  2908  3039 I ActivityManager: Start proc 14165:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797827852.115  2908  4470 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797827852.127  2908  4470 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797827852.239 14165 14186 I ReactNativeJS: Running "main"
+         1797827852.385 14165 14186 I ReactNativeJS: [PERF] TTFR
+         1797827852.406 14165 14186 I ReactNativeJS: [PERF] TTI
+         1797827852.406  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=387834602535797 info=TransitionInfo{dc37134 a=ActivityRecord{82783615 u0 com.ie307.startup.before/.MainActivity t1530} r=null d=true}
+         1797827852.407  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +324ms
+         1797827852.487  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797827852.487  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797827853.708  2908  3038 I ActivityManager: Changes in 10289 19 to 11, 0 to 384
+         1797827853.710  2908  3671 I ActivityManager: Changes in 10289 11 to 19, 384 to 0
+         1797827853.715  2908  3038 I ActivityManager: Changes in 10140 19 to 11, 0 to 384
+         1797827853.722  2908  6786 I ActivityManager: Changes in 10140 11 to 19, 384 to 0
+         1797827853.730  2908  6786 I ActivityManager: Changes in 10140 19 to 8, 0 to 384
+         1797827858.326  2908  3038 W ActivityManager: Stopping service due to app idle: u0a360 -32m20s514ms com.facebook.orca/com.facebook.mqtt.service.MqttServiceV2
+         1797827858.514  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

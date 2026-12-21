@@ -1,0 +1,22 @@
+﻿--------- beginning of system
+         1797855367.164  2908  3680 W ActivityTaskManager: callingPackage for (uid=2000, pid=15068) has no WPC
+         1797855367.172  2908  3680 I ActivityTaskManager: Add Task{df705c4 #1644 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{654e8a5 #1645 type=standard A=10497:com.ie307.startup.after}
+         1797855367.172  2908  3680 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797855367.190  2908  3039 I ActivityManager: Start proc 15080:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797855367.205  2908  6868 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797855367.222  2908  3672 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797855367.349 15080 15105 I ReactNativeJS: Running "main"
+         1797855367.425 15080 15105 I ReactNativeJS: [PERF] TTFR
+         1797855367.436  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=414815872911285 info=TransitionInfo{890c133 a=ActivityRecord{120509967 u0 com.ie307.startup.after/.MainActivity t1645} r=null d=true}
+         1797855367.438  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +272ms
+         1797855367.451 15080 15105 I ReactNativeJS: [PERF] TTI
+         1797855367.502 15080 15105 I ReactNativeJS: [PERF] DEFERRED_COMPUTE_DONE: sum=574.5875411371776
+         1797855367.582  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797855367.585  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797855368.109  2908  3039 I ActivityManager: Start proc 15139:com.windscribe.vpn/u0a372 for service {com.windscribe.vpn/com.windscribe.vpn.services.VpnTileService}
+         1797855368.138  2908  3673 I ActivityManager: Changes in 10372 20 to 19, 0 to 384
+         1797855368.239  2908  2992 I ActivityManager: Changes in 10372 19 to 5, 384 to 440
+         1797855371.096  2908  2992 I ActivityManager: Changes in 10372 5 to 8, 440 to 384
+         1797855373.600  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
+         1797855374.986  2908  3673 I ActivityManager: Changes in 10372 10 to 19, 384 to 0

@@ -1,0 +1,21 @@
+﻿--------- beginning of system
+         1797848110.622  2908  6848 W ActivityTaskManager: callingPackage for (uid=2000, pid=32741) has no WPC
+         1797848110.627  2908  6848 I ActivityTaskManager: Add Task{75c9d1d #1601 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{1e23b77 #1602 type=standard A=10497:com.ie307.startup.after}
+         1797848110.628  2908  6848 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797848110.656  2908  3039 I ActivityManager: Start proc 32765:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797848110.674  2908  7096 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+         1797848110.714  2908  3669 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+--------- beginning of main
+         1797848110.807 32765   320 I ReactNativeJS: Running "main"
+         1797848110.900 32765   320 I ReactNativeJS: [PERF] TTFR
+         1797848110.913  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=407559349764783 info=TransitionInfo{44b2e59 a=ActivityRecord{197542929 u0 com.ie307.startup.after/.MainActivity t1602} r=null d=true}
+         1797848110.915  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +291ms
+         1797848110.927 32765   320 I ReactNativeJS: [PERF] TTI
+         1797848111.092  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797848111.092  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797848112.159  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797848112.161  2908  2992 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797848112.480  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797848112.482  2908  3671 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797848115.560  2908  3302 I ActivityManager: Changes in 10360 10 to 10, 128 to 0
+         1797848117.126  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
