@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { createOrdersJson, ORDER_COUNT, type Stats } from "./orders";
 import { startStallMonitor } from "./stall-monitor";
+import { waitForWorker } from "./stats-worker";
 
 type Run = { id: number; totalMs: number; stallMs: number; stats: Stats };
 
@@ -13,13 +14,36 @@ const ms = (value: number) => `${value.toFixed(1)} ms`;
 // Đồng hồ chạy bằng JS: đứng lại nghĩa là JS thread đang bị chặn.
 function JsClock() {
   const [ticks, setTicks] = useState(0);
+  const [running, setRunning] = useState(true);
 
   useEffect(() => {
+    if (!running) return;
     const timer = setInterval(() => setTicks((value) => value + 1), 100);
     return () => clearInterval(timer);
-  }, []);
+  }, [running]);
 
-  return <Text style={styles.clock}>Đồng hồ JS: {(ticks / 10).toFixed(1)} s</Text>;
+  const restart = () => {
+    setTicks(0);
+    setRunning(true);
+  };
+
+  return (
+    <View style={styles.clockRow}>
+      <Text style={styles.clock}>Đồng hồ JS: {(ticks / 10).toFixed(1)} s</Text>
+      <View style={styles.clockActions}>
+        <Pressable
+          style={[styles.clockButton, styles.clockToggle]}
+          onPress={() => setRunning((value) => !value)}
+          accessibilityRole="button"
+        >
+          <Text style={styles.clockButtonLabel}>{running ? "Dừng" : "Tiếp tục"}</Text>
+        </Pressable>
+        <Pressable style={styles.clockButton} onPress={restart} accessibilityRole="button">
+          <Text style={styles.clockButtonLabel}>Chạy từ đầu</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
 }
 
 export function StatsDemo({ compute }: Props) {
@@ -31,6 +55,7 @@ export function StatsDemo({ compute }: Props) {
   const handlePress = async () => {
     setRunning(true);
     setError(null);
+    await waitForWorker();
     const stopMonitor = startStallMonitor();
     const start = performance.now();
     try {
@@ -105,6 +130,25 @@ export function StatsDemo({ compute }: Props) {
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 12 },
   clock: { fontSize: 20, fontWeight: "600", color: "#111827", fontVariant: ["tabular-nums"] },
+  clockRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  clockActions: { flexDirection: "row", gap: 8 },
+  clockButton: {
+    minHeight: 44,
+    paddingHorizontal: 10,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#9CA3AF",
+    borderRadius: 8,
+  },
+  clockToggle: { minWidth: 76 },
+  clockButtonLabel: { fontSize: 14, fontWeight: "600", color: "#374151" },
   button: {
     minHeight: 48,
     alignItems: "center",
