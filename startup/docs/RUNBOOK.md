@@ -191,6 +191,18 @@ Chỉ truyền `-UiSmokePassed` sau khi kiểm tra thực tế. Script giữ 1 v
 
 ---
 
+### Đo riêng A4 — Combined (A3 + A2)
+
+Từ `startup/after` trên nhánh `feat/startup-a4-combined`, build/cài APK release mới cùng thiết lập A3/A0. Kiểm tra viewport đầy đủ, cuộn ngay sau mở app, cuộn nhanh và trở lại đầu; không quay video trong benchmark. Chỉ tiếp tục nếu smoke test đạt.
+
+```powershell
+& ..\docs\measure-a4.ps1 -UiSmokePassed
+```
+
+Script giữ 1 validation + 10 cold start, 8s/3s, COLD/new PID, START/process/TTFR/TTI/DONE, đúng một DONE/không FAILED, sum gần 574.5875411371703 (tolerance 0.001), DONE từ START, DONE − TTI, TotalTime và pin. Từ chối hash local A2/A3 đã ghi; kiểm tra hash APK đang cài nếu có thể đọc. Lưu riêng trong `measurements_raw/after/a4-combined/<session>/`. Đã chạy thành công tại phiên `20261221_183804_201` (10/10 run hợp lệ, hash local/installed khớp theo session). So sánh A4 với A3 và A0; không coi DONE − TTI là thời gian tính toán thuần túy hoặc độ trễ thao tác. Nếu có lỗi, giữ log, không loại outlier, không stage bridge/graphify.
+
+---
+
 ## 6. Tính kết quả từ log (PowerShell)
 
 Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.

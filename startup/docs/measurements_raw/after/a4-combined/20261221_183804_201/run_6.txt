@@ -1,0 +1,18 @@
+﻿--------- beginning of system
+         1797853154.941  2908  6710 W ActivityTaskManager: callingPackage for (uid=2000, pid=31973) has no WPC
+         1797853154.948  2908  6710 I ActivityTaskManager: Add Task{93da5ee #1627 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{3d3c091 #1628 type=standard A=10497:com.ie307.startup.after}
+         1797853154.948  2908  6710 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797853154.965  2908  3039 I ActivityManager: Start proc 31988:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797853154.966  2908  3282 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797853154.979  2908  3282 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797853155.108 31988 32011 I ReactNativeJS: Running "main"
+         1797853155.182 31988 32011 I ReactNativeJS: [PERF] TTFR
+         1797853155.193  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=412603630189473 info=TransitionInfo{e5eadb4 a=ActivityRecord{126925496 u0 com.ie307.startup.after/.MainActivity t1628} r=null d=true}
+         1797853155.197  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +252ms
+         1797853155.215 31988 32011 I ReactNativeJS: [PERF] TTI
+         1797853155.248 31988 32011 I ReactNativeJS: [PERF] DEFERRED_COMPUTE_DONE: sum=574.5875411371776
+         1797853155.348  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797853155.349  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797853157.471  2908  3038 I ActivityManager: Changes in 10121 15 to 19, 256 to 0
+         1797853161.382  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

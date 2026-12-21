@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { View, Text, FlatList, StyleSheet } from "react-native";
+import { scheduleDeferredComputation } from "../perf/deferredCompute";
 
 const ITEM_COUNT = 500;
 const ROW_HEIGHT = 60;
@@ -62,6 +63,7 @@ export default function Index() {
         if (!loggedTTI.current) {
           loggedTTI.current = true;
           console.log("[PERF] TTI");
+          scheduleDeferredComputation();
         }
       }, 0);
     };

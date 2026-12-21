@@ -7,6 +7,7 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
 | 2 | A0 After Control | Chưa tối ưu | 290 | 312 | Chưa xác minh | Cùng thiết bị theo protocol | 2026-12-21 | 10/10 hợp lệ; TTFR 252–304, TTI 274–348 |
 | 3 | A3 After | FlatList initial render (50 → 15) | 245.5 | 285 | Chưa xác minh | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 236–272, TTI 266–299; nguồn chi tiết bên dưới |
+| 4 | A4 After | A3 + deferred computation | 218 | 258.5 | Chưa xác minh | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 202–258, TTI 229–296; DONE − TTI median 40 ms |
 
 ## Baseline — Cold start (2026-12-21)
 
@@ -132,3 +133,48 @@ TTFR median +0.5 ms, TTI −2 ms versus Before; descriptive only. A0 is the comp
 | A3 initial render | 245.5 | 285 |
 
 A3 has the strongest observed reduction across independent trials, including means (A0 282.5/310.4 ms vs A3 247.4/280.3 ms). Median TTI − TTFR gap increases from 24.5 to 30.5 ms, so earlier first layout does not imply identical improvement in subsequent JS readiness. Single sessions with overlapping ranges and incomplete matched environmental metadata do not establish statistical significance or causal effect. A3 reduces configured initial render count by 70%, not total list size; no quantitative full-viewport, paint, actual input response or scrolling performance measurement. Existing potentially inaccurate ROW_HEIGHT=60 is inherited; no change in A3. A3 is the strongest candidate for final validation, not yet a final selected configuration; do not add percentage improvements from different trials.
+
+## A4 — Combined initial render + deferred computation (2026-12-21)
+
+- Branch `feat/startup-a4-combined` from archived A3 `ffed596`; retains initialNumToRender=15 and adds A2-style deferral of the same 500,000-iteration loop after TTI. No import deferral or changes to total items, other FlatList settings, TTFR/TTI instrumentation, dependencies or config.
+- Session [20261221_183804_201](measurements_raw/after/a4-combined/20261221_183804_201/), [results.csv](measurements_raw/after/a4-combined/20261221_183804_201/results.csv). All 26 files independently reviewed in previous turn. Package `com.ie307.startup.after`, ADB serial `R5CY817B9HP`, Samsung Galaxy S25 Ultra / Android 16 / 12 GB RAM (user-reported).
+- All 11 launches COLD/ok, distinct app PIDs, one START/process/TTFR/TTI/DONE, matching app PID and valid order START ≤ process ≤ TTFR ≤ TTI ≤ DONE; no FAILED or import-deferral marker. All 11 computation sums 574.5875411371776 (within 0.001 of reference 574.5875411371703). All 10 formal CSV rows match independently recomputed epoch timestamps, sums and TotalTime; Run 0 excluded; no outliers dropped. Protocol 8s wait/3s rest.
+- Session records identical local and installed APK SHA-256 `B3F70794F8A1A0FCD7A9114F8CF8C8624849152A23CF07C31B5F95FBB8E6FE7B` (distinct from A2/A3), local size 101,070,435 bytes. Session hash agreement checked, not independently rehashed on device; exact source/build provenance, ABI and bundle size not independently verified. UI smoke pass operator-reported, not independently visually verified.
+- Battery 100%, USB powered, status 5 (full), 37.7°C → 36.9°C (battery, not SoC). Warmer than A3 (34.0→34.3°C); A0 conditions unknown. Conditions not fully matched.
+
+### Per-run results (ms)
+
+| Run | TTFR | TTI | DONE from START | DONE − TTI | TotalTime |
+|---:|---:|---:|---:|---:|---:|
+| 0 (validation, excluded) | 219 | 257 | 302 | 45 | 232 |
+| 1 | 218 | 259 | 304 | 45 | 233 |
+| 2 | 258 | 286 | 322 | 36 | 274 |
+| 3 | 218 | 258 | 292 | 34 | 233 |
+| 4 | 217 | 257 | 302 | 45 | 232 |
+| 5 | 202 | 229 | 282 | 53 | 219 |
+| 6 | 234 | 267 | 300 | 33 | 252 |
+| 7 | 217 | 247 | 281 | 34 | 232 |
+| 8 | 256 | 296 | 341 | 45 | 272 |
+| 9 | 234 | 279 | 312 | 33 | 253 |
+| 10 | 217 | 244 | 288 | 44 | 236 |
+
+### Statistics (Run 1–10, ms)
+
+| Metric | Median | Mean | Min | Max |
+|---|---:|---:|---:|---:|
+| TTFR | 218 | 227.1 | 202 | 258 |
+| TTI | 258.5 | 262.2 | 229 | 296 |
+| TTI − TTFR | 36.5 | 35.1 | 27 | 45 |
+| DONE from START | 301 | 302.4 | 281 | 341 |
+| DONE − TTI | 40 | 40.2 | 33 | 53 |
+| TotalTime (reference) | 234.5 | 243.6 | 219 | 274 |
+
+### Comparisons (median, descriptive; negative = faster)
+
+| Metric | A0 (ms) | A3 (ms) | A4 (ms) | A4 vs A0 | A4 vs A3 | A4 vs Before |
+|---|---:|---:|---:|---:|---:|---:|
+| TTFR | 290 | 245.5 | 218 | −72 ms (−24.83%) | −27.5 ms (−11.20%) | −71.5 ms (−24.70%) |
+| TTI | 312 | 285 | 258.5 | −53.5 ms (−17.15%) | −26.5 ms (−9.30%) | −55.5 ms (−17.68%) |
+| TotalTime | 323.5 | 262.5 | 234.5 | −89 ms (−27.51%) | −28 ms (−10.67%) | −85.5 ms (−26.72%) |
+
+A4 has the lowest observed median and mean TTFR/TTI/TotalTime. But DONE median 301 ms is later than the A3 TTI median 285 ms; TTI−TTFR median rises from A3 30.5 to 36.5 ms. The synchronous deferred computation still runs on JS after the TTI proxy. DONE−TTI includes scheduling delay, not pure computation time or measured input latency. A0/A3/A4 single-session ranges overlap and thermal/environmental conditions are not matched; descriptive improvement only, not causal or significance proof. A0 unused computation may be optimizer-sensitive. A4 is the leading candidate for final validation, not yet proven superior in user-perceived interactivity. Retain A3 as simpler fallback and do not include inconclusive A1. Recommended: repeat matched-condition A0/A3/A4 release sessions and check real initial viewport/early scrolling, without changing existing markers or baseline. Report Before vs final only with clear protocol and limitations.

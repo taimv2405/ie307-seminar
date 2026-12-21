@@ -1,0 +1,21 @@
+﻿--------- beginning of system
+         1797853119.912  2908  6786 W ActivityTaskManager: callingPackage for (uid=2000, pid=31588) has no WPC
+         1797853119.916  2908  6786 I ActivityTaskManager: Add Task{cec3c48 #1624 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{bc4a045 #1625 type=standard A=10497:com.ie307.startup.after}
+         1797853119.916  2908  6786 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797853119.932  2908  3039 I ActivityManager: Start proc 31601:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797853119.933  2908  6707 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797853119.953  2908  6710 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797853120.057 31601 31621 I ReactNativeJS: Running "main"
+         1797853120.134 31601 31621 I ReactNativeJS: [PERF] TTFR
+         1797853120.145  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=412568581932039 info=TransitionInfo{14775e3 a=ActivityRecord{30753929 u0 com.ie307.startup.after/.MainActivity t1625} r=null d=true}
+         1797853120.145  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +233ms
+         1797853120.174 31601 31621 I ReactNativeJS: [PERF] TTI
+         1797853120.208 31601 31621 I ReactNativeJS: [PERF] DEFERRED_COMPUTE_DONE: sum=574.5875411371776
+         1797853120.651  2908  3025 I ActivityManager: Changes in 10363 2 to 10, 511 to 384
+         1797853120.672  2908  2992 I ActivityManager: Changes in 10363 10 to 10, 384 to 256
+         1797853121.284  2908  3038 I ActivityManager: Changes in 10363 10 to 10, 256 to 384
+         1797853121.285  2908  6707 I ActivityManager: Changes in 10363 10 to 10, 384 to 256
+         1797853124.704  2908  6786 I ActivityManager: Changes in 10287 19 to 10, 0 to 384
+         1797853124.706  2908  6786 I ActivityManager: Changes in 10287 10 to 19, 384 to 0
+         1797853125.784  2908  3037 I ActivityManager: Changes in 10121 5 to 15, 400 to 256

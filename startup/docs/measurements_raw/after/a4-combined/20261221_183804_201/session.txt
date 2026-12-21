@@ -1,0 +1,11 @@
+﻿Branch=feat/startup-a4-combined
+Package=com.ie307.startup.after
+Device=R5CY817B9HP
+InitialNumToRender=15
+DeferredCompute=500000 iterations after TTI
+ReferenceSum=574.5875411371703; tolerance=0.001
+LocalApkSHA256=B3F70794F8A1A0FCD7A9114F8CF8C8624849152A23CF07C31B5F95FBB8E6FE7B
+LocalApkBytes=101070435
+InstalledPaths=package:/data/app/~~Xhjlbc4NcgQdspttQJnr0w==/com.ie307.startup.after-gQ2zK8P2JxlebDeAUwBowQ==/base.apk
+InstalledApkSHA256=B3F70794F8A1A0FCD7A9114F8CF8C8624849152A23CF07C31B5F95FBB8E6FE7B
+UiSmokePassed=operator-reported (first viewport, fast scroll, return to top)
