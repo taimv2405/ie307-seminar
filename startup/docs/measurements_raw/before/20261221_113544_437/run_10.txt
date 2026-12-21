@@ -1,0 +1,20 @@
+﻿--------- beginning of system
+         1797827863.874  2908  7096 W ActivityTaskManager: callingPackage for (uid=2000, pid=14267) has no WPC
+         1797827863.887  2908  7096 I ActivityTaskManager: Add Task{8b96aa #1530 type=standard A=10495:com.ie307.startup.before} to hidden list because adding Task{aef5d65 #1531 type=standard A=10495:com.ie307.startup.before}
+         1797827863.887  2908  7096 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797827863.898  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797827863.899  2908  6710 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797827863.909  2908  3039 I ActivityManager: Start proc 14286:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797827863.914  2908  6710 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797827863.927  2908  6710 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797827864.053 14286 14306 I ReactNativeJS: Running "main"
+         1797827864.170 14286 14306 I ReactNativeJS: [PERF] TTFR
+         1797827864.216 14286 14306 I ReactNativeJS: [PERF] TTI
+         1797827864.216  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=387846412392459 info=TransitionInfo{89277e7 a=ActivityRecord{42784560 u0 com.ie307.startup.before/.MainActivity t1531} r=null d=true}
+         1797827864.218  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +341ms
+         1797827864.296  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797827864.297  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797827866.794  2908  3302 I ActivityManager: Changes in 10082 10 to 8, 256 to 384
+         1797827867.558  2908  6709 I ActivityManager: Changes in 10082 10 to 10, 384 to 256
+         1797827870.329  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
