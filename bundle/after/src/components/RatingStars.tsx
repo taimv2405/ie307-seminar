@@ -1,4 +1,4 @@
-import { Star } from "lucide-react-native";
+import Star from "lucide-react-native/icons/star";
 import { StyleSheet, Text, View } from "react-native";
 
 export function RatingStars({ value }: { value: number }) {

@@ -1,4 +1,5 @@
-import { Heart, ShoppingCart } from "lucide-react-native";
+import Heart from "lucide-react-native/icons/heart";
+import ShoppingCart from "lucide-react-native/icons/shopping-cart";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Product } from "../data/products";
 import { fromNow } from "../utils/date";

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { SectionList, StyleSheet } from "react-native";
-import { ProductCard, SectionHeader } from "../components";
+import { ProductCard } from "../components/ProductCard";
+import { SectionHeader } from "../components/SectionHeader";
 import { products } from "../data/products";
 import { toSections } from "../utils/list";
 

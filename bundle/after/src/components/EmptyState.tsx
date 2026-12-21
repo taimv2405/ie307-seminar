@@ -1,4 +1,4 @@
-import { PackageOpen } from "lucide-react-native";
+import PackageOpen from "lucide-react-native/icons/package-open";
 import { StyleSheet, Text, View } from "react-native";
 
 // Có trong barrel nhưng màn hình hiện tại không dùng tới.

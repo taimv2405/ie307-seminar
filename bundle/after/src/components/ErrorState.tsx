@@ -1,4 +1,5 @@
-import { RefreshCw, TriangleAlert } from "lucide-react-native";
+import RefreshCw from "lucide-react-native/icons/refresh-cw";
+import TriangleAlert from "lucide-react-native/icons/triangle-alert";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { shortDate } from "../utils/date";
 

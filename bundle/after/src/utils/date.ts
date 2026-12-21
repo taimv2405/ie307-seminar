@@ -1,14 +1,16 @@
-import moment from "moment";
-import "moment/locale/vi";
+import dayjs from "dayjs";
+import "dayjs/locale/vi";
+import relativeTime from "dayjs/plugin/relativeTime";
 
-moment.locale("vi");
+dayjs.extend(relativeTime);
+dayjs.locale("vi");
 
 // "3 ngày trước"
 export function fromNow(iso: string): string {
-  return moment(iso).fromNow();
+  return dayjs(iso).fromNow();
 }
 
 // "01/12/2026"
 export function shortDate(iso: string): string {
-  return moment(iso).format("DD/MM/YYYY");
+  return dayjs(iso).format("DD/MM/YYYY");
 }

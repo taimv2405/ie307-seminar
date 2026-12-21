@@ -36,6 +36,7 @@
   "devDependencies": {
     "@types/lodash": "^4.17.28",
     "@types/react": "~19.3.0",
+    "babel-plugin-transform-remove-console": "^6.9.4",
     "expo-atlas": "^0.5.0",
     "typescript": "~6.0.3"
   },
