@@ -87,7 +87,7 @@ Giới hạn: ứng dụng mô phỏng, một thiết bị/một phiên đối c
 
 ## 4. Phụ lục và nguồn minh chứng
 
-- Source Before frozen: 3491d29 (startup-baseline-v1); A0: 1192f99, archive ed987ab; A1: 5135489 trên nhánh thử riêng; A2: nhánh feat/startup-a2-deferred-computation (hash archive cần xác minh trước khi bàn giao nhánh); A3: ffed596; A4: 41e1f13; Final Validation: 8ae7aee.
+- Source Before frozen: 3491d29 (startup-baseline-v1); A0: 1192f99, archive ed987ab; A1: 5135489 trên nhánh thử riêng; A2: ce01bb5 trên nhánh feat/startup-a2-deferred-computation (theo output Git của người dùng); A3: ffed596; A4: 41e1f13; Final Validation: 8ae7aee.
 - Chi tiết [MEASUREMENTS.md](MEASUREMENTS.md), [PROGRESS.md](PROGRESS.md), [RUNBOOK.md](RUNBOOK.md), [measure-final.ps1](measure-final.ps1).
 - Phân công: thành viên phụ trách startup-time — thiết kế Before, đo baseline, thử nghiệm tối ưu, kiểm chứng, báo cáo và demo. Nhóm trưởng điền tên/MSSV, tỷ lệ đóng góp và xác nhận tiến độ.
 - Nộp PDF, PPTX, code + LaTeX, demo theo README gốc. File video lớn đưa lên Drive, cấp quyền cho giảng viên theo README; chèn link thật vào báo cáo sau khi quay. Chưa merge/push hoặc tạo bản nộp tổng hợp.

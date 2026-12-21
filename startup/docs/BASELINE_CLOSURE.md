@@ -23,7 +23,7 @@ Independently recomputed from raw logs `run_1.txt` to `run_10.txt`:
 ## 3. Bottleneck Analysis (Hypotheses vs. Evidence)
 - **Static Side-Effect Imports:** `_layout.tsx` contains 13 static `import` statements (e.g., `react-native-reanimated`, `expo-image`). These are *initialization candidates* whose evaluation timing depends on bundler configuration; actual cost is unmeasured.
 - **Synchronous JS Workload:** `heavyComputationResult` (500,000 iterations) executes synchronously on the JS thread during bundle initialization, blocking execution.
-- **Initial Render Complexity:** `index.tsx` generates 500 items at module level via `generateHeavyData()` (10 nested strings per item and random values). FlatList virtualizes the 500-item dataset, not all items rendered initially. Configuration: `initialNumToRender=50`, `maxToRenderPerBatch=20`, `windowSize=10`. 
+- **Initial Render Complexity:** `index.tsx` generates 500 items at module level via `generateHeavyData()` (10 nested strings per item and random values). FlatList virtualizes the 500-item dataset, not all items rendered initially. Configuration: `initialNumToRender=50`, `maxToRenderPerBatch=20`, `windowSize=10`.
 - **Splash Screen Lifecycle:** `SplashScreen.preventAutoHideAsync()` is used with manual `hideAsync()` in `useEffect`.
 
 **Profiling Recommendation:**
