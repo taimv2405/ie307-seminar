@@ -1,0 +1,20 @@
+﻿--------- beginning of system
+         1797846259.893  2908  6607 W ActivityTaskManager: callingPackage for (uid=2000, pid=22841) has no WPC
+         1797846259.896  2908  6607 I ActivityTaskManager: Add Task{8d57a52 #1580 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{1075d2b #1581 type=standard A=10497:com.ie307.startup.after}
+         1797846259.897  2908  6607 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797846259.913  2908  3039 I ActivityManager: Start proc 22855:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797846259.924  2908  3671 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797846259.939  2908  6825 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797846260.055 22855 22875 I ReactNativeJS: Running "main"
+         1797846260.181 22855 22875 I ReactNativeJS: [PERF] TTFR
+         1797846260.203 22855 22875 I ReactNativeJS: [PERF] TTI
+         1797846260.203  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=405708640553510 info=TransitionInfo{3dbe57d a=ActivityRecord{83419514 u0 com.ie307.startup.after/.MainActivity t1581} r=null d=true}
+         1797846260.205  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +311ms
+         1797846260.242 22855 22875 I ReactNativeJS: [PERF] DEFERRED_COMPUTE_DONE: sum=574.5875411371776
+         1797846260.295  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797846260.296  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797846266.312  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
+         1797846267.433  2908  3302 I ActivityManager: Changes in 10244 19 to 19, 128 to 0
+         1797846267.555  2908  3302 I ActivityManager: Changes in 10287 17 to 17, 128 to 0
+         1797846267.556  2908  3302 I ActivityManager: Changes in 10274 19 to 19, 128 to 0

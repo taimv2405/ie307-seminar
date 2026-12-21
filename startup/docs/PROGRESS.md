@@ -5,7 +5,7 @@
 | **Giai đoạn 1: Cơ sở lý thuyết và đo lường baseline** | Đã đo baseline | Phiên cold start 20261221_113544_437: 10/10 hợp lệ, median TTFR 289,5 ms, TTI 314 ms. Đã ghi MEASUREMENTS.md; thiết bị Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB; Bundle Size đã ghi theo báo cáo Claude; điều kiện lịch sử chưa biết. |
 | **Giai đoạn 2: Xây kịch bản app nặng** | Đã hoàn thành | Scaffold heavy app: `_layout.tsx` có 13 side-effect imports + 500k loop; `index.tsx` FlatList 500 items + nested text; log `[PERF] TTFR`/`[PERF] TTI`. Type check pass; không thêm runtime dependency. |
 | **Giai đoạn 3: Phân tích và tìm điểm nghẽn** | PASS — frozen | Before 3491d29, tag startup-baseline-v1; A1.0 analysis reviewed with corrections. |
-| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | A0 control measured | Commit 1192f99; TTFR 290 ms, TTI 312 ms; chưa tối ưu. |
+| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | A2 measured — archive pending | A0 control: 290/312 ms; A1: 284.5/310 ms (archived separately); A2: 278/300 ms, 10/10 valid. |
 | **Giai đoạn 5: Đánh giá, báo cáo và demo** | Chưa bắt đầu | |
 
 ## Quyết định đã chốt
@@ -80,4 +80,13 @@ Xem `startup/CLAUDE.md`.
 ## A0.2 review (2026-12-21)
 
 - Before frozen at `3491d29` / `startup-baseline-v1`; After control committed at `1192f99`, independently confirmed by workspace Git status. Earlier pending statements are historical.
-- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented yet.
+- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented at A0.
+
+## A2 — deferred synchronous computation (2026-12-21)
+
+- A1 archived independently at `5135489` on `feat/startup-a1-deferred-imports` (exploratory benefit inconclusive; median TTFR/TTI 284.5/310 ms). Do not merge A1 source into A2. Its raw logs and detailed statistics are on the A1 branch. Local private dumps and unused A1 helpers preserved under `.ai-bridge/local-hold/`; `graphify-out/` remains local/untracked.
+- A2 branch `feat/startup-a2-deferred-computation` starts at A0 `ed987ab`. Claude was blocked by Auto Mode; ChatGPT implemented scoped changes directly through CodexPro2. The same 500,000-iteration Math.sqrt(i)*Math.sin(i) loop runs once via a subsequent timer after the existing TTI log. DONE logs the numeric result; FAILED logs errors. No A1 import deferral; all 13 original static imports and splash, initial data, list and marker definitions unchanged. No dependency/config or Before changes observed in Git diff.
+- `npx tsc --noEmit`: exit 0. `npm run lint`: exit 0, 0 errors, 3 inherited unused variable warnings. Reviewed source diff. Static checks only; no APK build, install, device measurement or commit performed yet. A0 computation result was unused, possible optimizer effects unresolved; deferred work remains synchronous and can block JS after the TTI proxy.
+- `startup/docs/measure-a2.ps1`: separate A2 raw path; 1 validation + 10 measured runs, COLD/new PID, correct START/TTFR/TTI/DONE order, exactly one DONE, no FAILED, result near 574.5875411371703 (tolerance 0.001; reference calculated independently in JS, not on Hermes), plus Android TotalTime. Same 8s/3s protocol. Battery field whitelist only. Local APK identity recorded, installed bytes not verified. Compare with A0, not A1.
+- A2 session `measurements_raw/after/a2-deferred-computation/20261221_164418_777`: user completed release benchmark; independent review of 26 files confirms 10/10 valid cold starts plus excluded validation, distinct PIDs, ordered markers, correct sum and CSV match. Supersedes earlier pre-build/pre-measurement status above. Median TTFR 278 ms (257–312), TTI 300 ms (287–333), TotalTime 311.5 ms; each 12 ms lower than A0 medians. DONE median 338.5 ms, DONE − TTI median 39.5 ms. Results and limitations recorded in MEASUREMENTS.md. No real responsiveness or statistical significance claim.
+- Next: archive A2 source/script/docs/raw evidence in its branch, without staging local bridge/graphify files; then create independent A3 branch from A0 `ed987ab`. Candidate technique: reduce FlatList initial render count only, with initial visible content and scrolling checks; retain original workload/markers and all other settings. Do not merge A1/A2 into A3. No A2 commit or A3 implementation yet.

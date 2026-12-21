@@ -1,0 +1,6 @@
+﻿Branch=feat/startup-a2-deferred-computation
+Package=com.ie307.startup.after
+Device=R5CY817B9HP
+LocalApkSHA256=48F1F03877FC6B3C5E804BDE56840B79959D267B2DB6A0775AF20E67B4E1F3A9
+LocalApkBytes=101070403
+InstalledPaths=package:/data/app/~~S1Awgr-lVjdEgu29ZHlhDw==/com.ie307.startup.after-uruRKaxkwhQ9VEY_x94PgA==/base.apk

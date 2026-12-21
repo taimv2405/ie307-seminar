@@ -20,14 +20,7 @@ import "react-native-safe-area-context";
 
 SplashScreen.preventAutoHideAsync();
 
-// Heavy sync computation at module level (runs during bundle execution)
-const heavyComputationResult = (() => {
-  let sum = 0;
-  for (let i = 0; i < 500000; i++) {
-    sum += Math.sqrt(i) * Math.sin(i);
-  }
-  return sum;
-})();
+// A2: the unchanged synchronous computation is scheduled after the TTI proxy.
 
 export default function RootLayout() {
   useEffect(() => {

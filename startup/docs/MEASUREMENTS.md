@@ -6,6 +6,7 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
 | 2 | A0 After Control | Chưa tối ưu | 290 | 312 | Chưa xác minh | Cùng thiết bị theo protocol | 2026-12-21 | 10/10 hợp lệ; TTFR 252–304, TTI 274–348 |
+| 3 | A2 After | Deferred synchronous computation | 278 | 300 | Chưa xác minh | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 257–312, TTI 287–333; DONE − TTI median 39.5 ms |
 
 ## Baseline — Cold start (2026-12-21)
 
@@ -79,3 +80,50 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | TTI − TTFR | 24.5 | 27.9 | 21 | 44 |
 
 TTFR median +0.5 ms, TTI −2 ms versus Before; descriptive only. A0 is the comparison reference for independent optimization branches. TTFR/TTI remain proxies.
+
+## A2 — Deferred synchronous computation (2026-12-21)
+
+- Independent branch `feat/startup-a2-deferred-computation` from A0 `ed987ab`. The original 500,000-iteration computation is scheduled once after the existing TTI marker; no import deferral or FlatList/config/dependency changes.
+- Session [20261221_164418_777](measurements_raw/after/a2-deferred-computation/20261221_164418_777/), [results.csv](measurements_raw/after/a2-deferred-computation/20261221_164418_777/results.csv); all 26 files independently reviewed. Package `com.ie307.startup.after`; ADB serial `R5CY817B9HP`, Samsung Galaxy S25 Ultra / Android 16 / 12 GB RAM (device specifications supplied by user).
+- Protocol: release cold start, 1 validation run excluded + 10 formal runs, 8 s wait / 3 s rest. All 11 launches COLD/ok with distinct new app PIDs; START ≤ process start ≤ TTFR ≤ TTI ≤ DONE; exactly one DONE, no FAILED. Recomputed epoch differences and TotalTime match all 10 CSV rows. All 11 sums = 574.5875411371776, matching independent reference 574.5875411371703 within 0.001. No outlier exclusion.
+- Session metadata: local APK SHA-256 `48F1F03877FC6B3C5E804BDE56840B79959D267B2DB6A0775AF20E67B4E1F3A9`, 101,070,403 bytes. Installed package path recorded, but installed APK byte identity, source/build provenance, ABI and bundle size not independently verified.
+- Battery: 100% / USB powered / status 5 (full) at both endpoints; battery temperature 32.9°C → 33.5°C (not SoC temperature). A0 environmental conditions remain unknown.
+
+### Per-run results (ms)
+
+| Run | TTFR | TTI | DONE from START | DONE − TTI | TotalTime |
+|---:|---:|---:|---:|---:|---:|
+| 0 (validation, excluded) | 284 | 306 | 345 | 39 | 311 |
+| 1 | 288 | 310 | 334 | 24 | 316 |
+| 2 | 257 | 287 | 340 | 53 | 273 |
+| 3 | 312 | 332 | 373 | 41 | 341 |
+| 4 | 273 | 295 | 337 | 42 | 299 |
+| 5 | 312 | 333 | 364 | 31 | 339 |
+| 6 | 269 | 291 | 336 | 45 | 298 |
+| 7 | 264 | 295 | 340 | 45 | 321 |
+| 8 | 286 | 308 | 346 | 38 | 314 |
+| 9 | 277 | 299 | 320 | 21 | 304 |
+| 10 | 279 | 301 | 337 | 36 | 309 |
+
+### Statistics (Run 1–10, ms)
+
+| Metric | Median | Mean | Min | Max |
+|---|---:|---:|---:|---:|
+| TTFR | 278 | 281.7 | 257 | 312 |
+| TTI | 300 | 305.1 | 287 | 333 |
+| TTI − TTFR | 22 | 23.4 | 20 | 31 |
+| DONE from START | 338.5 | 342.7 | 320 | 373 |
+| DONE − TTI | 39.5 | 37.6 | 21 | 53 |
+| TotalTime (reference) | 311.5 | 311.4 | 273 | 341 |
+
+### Comparison against A0 (descriptive)
+
+| Metric | A0 median (ms) | A2 median (ms) | A2 − A0 (ms) | Relative change |
+|---|---:|---:|---:|---:|
+| TTFR | 290 | 278 | −12 | −4.14% |
+| TTI | 312 | 300 | −12 | −3.85% |
+| TotalTime (reference) | 323.5 | 311.5 | −12 | −3.71% |
+
+A2 has the lowest observed TTFR/TTI medians among independent trials so far. A1 (archive commit `5135489` on `feat/startup-a1-deferred-imports`) had median TTFR/TTI 284.5/310 ms; its evidence is on that branch, not merged into A2. Compare each technique against A0, not sequentially with A1.
+
+**Limitations:** A0/A2 ranges overlap; single sessions and unverified matching environmental conditions do not establish statistical significance or a causal speedup. A0 calculation result was unused (optimizer effects unresolved). A2 still blocks the JS thread while the deferred computation runs; DONE − TTI includes scheduling delay and is not pure compute duration or input latency. TTFR/TTI are unchanged layout/timer proxies; real input responsiveness, paint, and functional scrolling were not independently verified. A2 is an exploratory candidate, not a final selected or combined optimization.

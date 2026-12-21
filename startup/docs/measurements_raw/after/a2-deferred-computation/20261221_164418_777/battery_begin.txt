@@ -1,0 +1,7 @@
+﻿level: 100
+scale: 100
+temperature: 329
+USB powered: true
+AC powered: false
+Wireless powered: false
+status: 5

@@ -177,6 +177,18 @@ Logcat -d đọc lại buffer log sau launch, vẫn giữ timestamp epoch gốc.
 
 ---
 
+### Đo riêng A2 — deferred synchronous computation
+
+Từ `startup/after`, build và cài APK A2 mới, cùng thiết lập build/ABI như A0. Kiểm tra UI và cuộn danh sách, kể cả ngay sau startup. Sau đó chạy:
+
+```powershell
+& ..\docs\measure-a2.ps1
+```
+
+Script riêng giữ cùng protocol 1 validation + 10 cold start, 8s/3s, kiểm chứng COLD/PID/marker và kết quả phép tính (xấp xỉ 574.5875411371703, tolerance 0.001), DONE từ START và DONE − TTI, Android TotalTime. Chỉ lưu thông tin pin/nhiệt độ cần thiết, không lưu toàn bộ Samsung battery dump. Đã chạy thành công trên Windows/thiết bị thật tại phiên `20261221_164418_777` (10/10 run chính thức hợp lệ); dừng và giữ log nếu lỗi ở phiên tương lai. TTI là proxy, không chứng minh UI thực sự tương tác mượt; phép tính vẫn chạy đồng bộ trên JS thread sau TTI. So sánh A2 với A0, không dùng A1 làm comparator. Không stage `.ai-bridge/` hay `graphify-out/`.
+
+---
+
 ## 6. Tính kết quả từ log (PowerShell)
 
 Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.
