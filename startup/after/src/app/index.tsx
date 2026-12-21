@@ -94,7 +94,7 @@ export default function Index() {
           offset: ROW_HEIGHT * index,
           index,
         })}
-        initialNumToRender={50}
+        initialNumToRender={15}
         maxToRenderPerBatch={20}
         windowSize={10}
         removeClippedSubviews={false}

@@ -177,6 +177,20 @@ Logcat -d đọc lại buffer log sau launch, vẫn giữ timestamp epoch gốc.
 
 ---
 
+### Đo riêng A3 — FlatList initial render
+
+Từ `startup/after` trên nhánh `feat/startup-a3-initial-render`, build và cài APK release mới cùng cấu hình A0. Không dùng APK A2 còn lưu. Giữ nguyên display/font scale, thiết bị và điều kiện đo nếu có thể.
+
+Trước benchmark, mở app kiểm tra viewport đầu tiên có nội dung đầy đủ (không có vùng trắng bất thường hoặc item bị mất); cuộn nhanh xuống nhiều trang rồi trở lại đầu, kiểm tra danh sách/nested text. Nếu được, quay video smoke test riêng, **không quay video trong phiên benchmark**. Nếu phát hiện lỗi hiển thị, dừng, ghi nhận và không tuyên bố tối ưu thành công. Kiểm tra này là định tính, không chứng minh tại đúng thời điểm TTFR/TTI màn hình đã paint đầy đủ.
+
+```powershell
+& ..\docs\measure-a3.ps1 -UiSmokePassed
+```
+
+Chỉ truyền `-UiSmokePassed` sau khi kiểm tra thực tế. Script giữ 1 validation + 10 cold start, 8s chờ/3s nghỉ, kiểm tra COLD, PID mới, START/process/TTFR/TTI, TotalTime; ghi hash/size APK local, thử đối chiếu SHA256 APK đang cài nếu đọc được và lọc thông tin pin. Nếu hash khác thì dừng; nếu không đọc được thì ghi UNVERIFIED. Dữ liệu riêng tại `measurements_raw/after/a3-initial-render/<session>/`. Không thêm marker trong app để giữ phép so sánh với A0; TTFR/TTI không chứng minh full viewport hay tương tác thật. Đã chạy thành công trên Windows/thiết bị tại phiên `20261221_171348_167` (10/10 run chính thức hợp lệ; session ghi hash APK local và installed trùng nhau). Không stage `.ai-bridge/` hoặc `graphify-out/`.
+
+---
+
 ## 6. Tính kết quả từ log (PowerShell)
 
 Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.

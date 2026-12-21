@@ -6,6 +6,7 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
 | 2 | A0 After Control | Chưa tối ưu | 290 | 312 | Chưa xác minh | Cùng thiết bị theo protocol | 2026-12-21 | 10/10 hợp lệ; TTFR 252–304, TTI 274–348 |
+| 3 | A3 After | FlatList initial render (50 → 15) | 245.5 | 285 | Chưa xác minh | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 236–272, TTI 266–299; nguồn chi tiết bên dưới |
 
 ## Baseline — Cold start (2026-12-21)
 
@@ -79,3 +80,55 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | TTI − TTFR | 24.5 | 27.9 | 21 | 44 |
 
 TTFR median +0.5 ms, TTI −2 ms versus Before; descriptive only. A0 is the comparison reference for independent optimization branches. TTFR/TTI remain proxies.
+
+## A3 — FlatList initial render (2026-12-21)
+
+- Independent branch `feat/startup-a3-initial-render` from A0 `ed987ab`. Only runtime change: `initialNumToRender` 50 → 15. All 500 items, nested content, original computation/imports, marker definitions and other list/config settings retained.
+- Session [20261221_171348_167](measurements_raw/after/a3-initial-render/20261221_171348_167/), [results.csv](measurements_raw/after/a3-initial-render/20261221_171348_167/results.csv); all 26 files independently reviewed in prior session. Package `com.ie307.startup.after`, ADB serial `R5CY817B9HP`, Samsung Galaxy S25 Ultra / Android 16 / 12 GB RAM (user-provided specifications).
+- All 11 launches COLD/ok with distinct new app PIDs and ordered START ≤ process start ≤ TTFR ≤ TTI; one of each marker, marker PIDs match app PID, no deferred-work markers. All 10 measured rows match independently recalculated epoch timestamps and launch TotalTime. Run 0 excluded; no outlier removal. Same 8 s wait / 3 s rest protocol.
+- Session reports local and installed APK SHA-256 identical: `4E20D7F024BA0967FF71533A66F64550E03D3910709B95BFA4058F59EB7F4907`; local size 101,069,919 bytes. Hash equality verified in session record, not independently rehashed on device; exact source/build provenance, ABI and bundle size not independently verified. Operator reported first viewport, fast scroll and return-to-top smoke check passed; no independent video/paint/input-latency evidence.
+- Battery 100%, USB powered and status 5 (full) at both endpoints; battery temperature 34.0°C → 34.3°C (not SoC temperature). A0 environmental conditions unknown; A2 battery temperature 32.9°C → 33.5°C in its separate trial.
+
+### Per-run results (ms)
+
+| Run | TTFR | TTI | TTI − TTFR | TotalTime |
+|---:|---:|---:|---:|---:|
+| 0 (validation, excluded) | 234 | 261 | 27 | 254 |
+| 1 | 246 | 285 | 39 | 262 |
+| 2 | 254 | 285 | 31 | 275 |
+| 3 | 245 | 286 | 41 | 264 |
+| 4 | 246 | 285 | 39 | 263 |
+| 5 | 245 | 272 | 27 | 262 |
+| 6 | 242 | 270 | 28 | 260 |
+| 7 | 272 | 299 | 27 | 291 |
+| 8 | 239 | 266 | 27 | 257 |
+| 9 | 249 | 289 | 40 | 265 |
+| 10 | 236 | 266 | 30 | 253 |
+
+### Statistics (Run 1–10, ms)
+
+| Metric | Median | Mean | Min | Max |
+|---|---:|---:|---:|---:|
+| TTFR | 245.5 | 247.4 | 236 | 272 |
+| TTI | 285 | 280.3 | 266 | 299 |
+| TTI − TTFR | 30.5 | 32.9 | 27 | 41 |
+| TotalTime (reference) | 262.5 | 265.2 | 253 | 291 |
+
+### Comparison against A0 (descriptive)
+
+| Metric | A0 median (ms) | A3 median (ms) | A3 − A0 (ms) | Relative change |
+|---|---:|---:|---:|---:|
+| TTFR | 290 | 245.5 | −44.5 | −15.34% |
+| TTI | 312 | 285 | −27 | −8.65% |
+| TotalTime (reference) | 323.5 | 262.5 | −61 | −18.86% |
+
+### Independent trial overview
+
+| Trial | TTFR median (ms) | TTI median (ms) |
+|---|---:|---:|
+| A0 | 290 | 312 |
+| A1 deferred imports (separate branch `5135489`) | 284.5 | 310 |
+| A2 deferred computation (separate branch) | 278 | 300 |
+| A3 initial render | 245.5 | 285 |
+
+A3 has the strongest observed reduction across independent trials, including means (A0 282.5/310.4 ms vs A3 247.4/280.3 ms). Median TTI − TTFR gap increases from 24.5 to 30.5 ms, so earlier first layout does not imply identical improvement in subsequent JS readiness. Single sessions with overlapping ranges and incomplete matched environmental metadata do not establish statistical significance or causal effect. A3 reduces configured initial render count by 70%, not total list size; no quantitative full-viewport, paint, actual input response or scrolling performance measurement. Existing potentially inaccurate ROW_HEIGHT=60 is inherited; no change in A3. A3 is the strongest candidate for final validation, not yet a final selected configuration; do not add percentage improvements from different trials.

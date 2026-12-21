@@ -1,0 +1,9 @@
+﻿Branch=feat/startup-a3-initial-render
+Package=com.ie307.startup.after
+Device=R5CY817B9HP
+InitialNumToRender=15
+LocalApkSHA256=4E20D7F024BA0967FF71533A66F64550E03D3910709B95BFA4058F59EB7F4907
+LocalApkBytes=101069919
+InstalledPaths=package:/data/app/~~cnnw0vSKJfipFvxbBs6P4w==/com.ie307.startup.after-oU8vvrhiDSQUK1X5WDa_YQ==/base.apk
+InstalledApkSHA256=4E20D7F024BA0967FF71533A66F64550E03D3910709B95BFA4058F59EB7F4907
+UiSmokePassed=operator-reported (first viewport, fast scroll, return to top)

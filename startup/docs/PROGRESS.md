@@ -5,7 +5,7 @@
 | **Giai đoạn 1: Cơ sở lý thuyết và đo lường baseline** | Đã đo baseline | Phiên cold start 20261221_113544_437: 10/10 hợp lệ, median TTFR 289,5 ms, TTI 314 ms. Đã ghi MEASUREMENTS.md; thiết bị Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB; Bundle Size đã ghi theo báo cáo Claude; điều kiện lịch sử chưa biết. |
 | **Giai đoạn 2: Xây kịch bản app nặng** | Đã hoàn thành | Scaffold heavy app: `_layout.tsx` có 13 side-effect imports + 500k loop; `index.tsx` FlatList 500 items + nested text; log `[PERF] TTFR`/`[PERF] TTI`. Type check pass; không thêm runtime dependency. |
 | **Giai đoạn 3: Phân tích và tìm điểm nghẽn** | PASS — frozen | Before 3491d29, tag startup-baseline-v1; A1.0 analysis reviewed with corrections. |
-| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | A0 control measured | Commit 1192f99; TTFR 290 ms, TTI 312 ms; chưa tối ưu. |
+| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | A3 measured — archive pending | A0: 290/312 ms; A1: 284.5/310 ms; A2: 278/300 ms; A3: 245.5/285 ms, 10/10 valid. |
 | **Giai đoạn 5: Đánh giá, báo cáo và demo** | Chưa bắt đầu | |
 
 ## Quyết định đã chốt
@@ -80,4 +80,15 @@ Xem `startup/CLAUDE.md`.
 ## A0.2 review (2026-12-21)
 
 - Before frozen at `3491d29` / `startup-baseline-v1`; After control committed at `1192f99`, independently confirmed by workspace Git status. Earlier pending statements are historical.
-- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented yet.
+- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented yet (A0 history).
+
+## A3 — FlatList initial render count (2026-12-21)
+
+- Branch `feat/startup-a3-initial-render`, HEAD verified at A0 `ed987ab`; tracked tree initially clean. A1 and A2 were independent trials; A2 measured 278/300 ms and was documented on its own branch in the previous session, exact archive commit not reverified here.
+- Only runtime source change in `startup/after/src/app/index.tsx`: `initialNumToRender={50}` → `15`. Conservative test value, not established optimum. All 500 items, nested contents, 13 static imports, original 500k synchronous computation, splash, TTFR/TTI, other FlatList settings, configs and dependencies unchanged. Keep existing potentially inaccurate fixed ROW_HEIGHT=60 assumption unchanged to avoid confounding.
+- References checked: Expo SDK 58 (https://docs.expo.dev/versions/v58.0.0/) and docs index, React Native 0.88 (https://reactnative.dev/docs/0.88/optimizing-flatlist-configuration). Reduced initial batch may reduce startup rendering work but must still fill viewport; 70% fewer configured initial items does not imply 70% latency reduction.
+- `npx tsc --noEmit`: exit 0. `npm run lint`: exit 0, 4 inherited unused-variable warnings, 0 errors.
+- `startup/docs/measure-a3.ps1`: A3-specific session, operator-attested visual smoke check, local/installed APK hashes when accessible, filtered battery data, COLD/new PID/ordered TTFR/TTI markers, 1 validation + 10 measured runs, 8s/3s, TotalTime. Script static review only; PowerShell execution, fresh release build/install and device measurement still pending.
+- A3 session `measurements_raw/after/a3-initial-render/20261221_171348_167`: user completed benchmark; previous independent review of all 26 files found 11 COLD/ok launches, distinct new app PIDs, ordered markers, 10/10 CSV agreement. Run 0 excluded. Session records matching local and installed APK hashes, operator-attested UI smoke pass; not independently rehashed or visually verified. Supersedes earlier pre-measurement status above.
+- A3 median TTFR 245.5 ms (236–272), TTI 285 ms (266–299), Android TotalTime 262.5 ms (253–291); changes vs A0 −15.34%, −8.65%, −18.86%. Median TTI − TTFR 30.5 ms vs A0 24.5 ms. Battery 34.0→34.3°C, 100% USB powered. Results/limitations recorded in MEASUREMENTS.md. Single-session comparisons descriptive, not proof of statistical significance or actual input responsiveness.
+- Next: archive A3 source/script/docs/raw evidence without staging bridge/graphify. Proposed A4 combination of A3 and A2 is a separate follow-up trial after single-technique trials, pending branch creation. Evaluate against A0 and A3; retain A1 archive separately rather than combining inconclusive import deferral. Require same workload/markers and deferred DONE check, plus viewport and scroll smoke checks. If A4 does not clearly outperform A3 or has UI regressions, prefer simpler A3 candidate; no additive speedup assumption. No A3 commit or A4 implementation yet.
