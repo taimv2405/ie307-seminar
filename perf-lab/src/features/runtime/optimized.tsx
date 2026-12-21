@@ -6,26 +6,27 @@ import { computeWithOldAlgorithm } from "./stats-legacy";
 import { computeWithNewAlgorithm } from "./stats-modern";
 import { runOnWorker } from "./stats-worker";
 
-// Bản "Thuật toán cũ" chỉ đổi nơi chạy, để thấy riêng tác dụng của thread riêng.
-const variants = [
+// Tối ưu gồm hai thay đổi. Mức 1 giữ thuật toán của bản chậm và chỉ đổi nơi chạy,
+// để thấy riêng tác dụng của thread riêng.
+const levels = [
   {
-    label: "Thuật toán mới",
-    compute: (json: string) => runOnWorker(computeWithNewAlgorithm, json),
+    label: "1. Chỉ đổi thread",
+    compute: (json: string) => runOnWorker(computeWithOldAlgorithm, json),
   },
   {
-    label: "Thuật toán cũ",
-    compute: (json: string) => runOnWorker(computeWithOldAlgorithm, json),
+    label: "2. Đổi thread + thuật toán",
+    compute: (json: string) => runOnWorker(computeWithNewAlgorithm, json),
   },
 ];
 
 export function RuntimeOptimized() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(levels.length - 1);
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.caption}>Chạy ở thread riêng</Text>
+      <Text style={styles.caption}>Mức tối ưu</Text>
       <View style={styles.options}>
-        {variants.map(({ label }, position) => {
+        {levels.map(({ label }, position) => {
           const selected = position === index;
           return (
             <Pressable
@@ -40,7 +41,7 @@ export function RuntimeOptimized() {
           );
         })}
       </View>
-      <StatsDemo key={index} compute={variants[index].compute} />
+      <StatsDemo key={index} compute={levels[index].compute} />
     </View>
   );
 }
@@ -52,6 +53,7 @@ const styles = StyleSheet.create({
   option: {
     flex: 1,
     minHeight: 44,
+    paddingHorizontal: 6,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
@@ -59,6 +61,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   optionSelected: { borderColor: "#1D4ED8", backgroundColor: "#DBEAFE" },
-  label: { fontSize: 15, fontWeight: "600", color: "#374151" },
+  label: { fontSize: 14, fontWeight: "600", textAlign: "center", color: "#374151" },
   labelSelected: { color: "#1D4ED8" },
 });
