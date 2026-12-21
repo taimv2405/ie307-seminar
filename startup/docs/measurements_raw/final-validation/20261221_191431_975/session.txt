@@ -1,0 +1,7 @@
+﻿Branch=feat/startup-final-validation
+HEAD=41e1f13e28458b7d45853e595e9029714a18e474
+Device=R5CY817B9HP
+SourceReference=41e1f13
+Protocol=1 validation pair, 10 measured pairs; alternating Before/A4 and A4/Before
+UiSmokePassed=operator-reported both variants (first viewport, immediate/fast scroll, return to top)
+Rest=3s; LogWait=8s

@@ -2,6 +2,8 @@
 
 Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 
+**Kết quả báo cáo chính:** phiên Final Validation Before vs A4 bên cuối tài liệu (10 cặp xen kẽ), TTFR 292.5 → 227 ms (−22.39%), TTI 320 → 259.5 ms (−18.91%), TotalTime 322.5 → 244.5 ms (−24.19%). Bảng dưới là kết quả exploratory từng phiên, không trộn với phiên cuối.
+
 | STT | Kịch bản / Màn hình | Kỹ thuật áp dụng | TTFR (ms) | TTI (ms) | Bundle Size (KiB) | Thiết bị / Môi trường | Ngày đo | Ghi chú |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
@@ -178,3 +180,47 @@ A3 has the strongest observed reduction across independent trials, including mea
 | TotalTime | 323.5 | 262.5 | 234.5 | −89 ms (−27.51%) | −28 ms (−10.67%) | −85.5 ms (−26.72%) |
 
 A4 has the lowest observed median and mean TTFR/TTI/TotalTime. But DONE median 301 ms is later than the A3 TTI median 285 ms; TTI−TTFR median rises from A3 30.5 to 36.5 ms. The synchronous deferred computation still runs on JS after the TTI proxy. DONE−TTI includes scheduling delay, not pure computation time or measured input latency. A0/A3/A4 single-session ranges overlap and thermal/environmental conditions are not matched; descriptive improvement only, not causal or significance proof. A0 unused computation may be optimizer-sensitive. A4 is the leading candidate for final validation, not yet proven superior in user-perceived interactivity. Retain A3 as simpler fallback and do not include inconclusive A1. Recommended: repeat matched-condition A0/A3/A4 release sessions and check real initial viewport/early scrolling, without changing existing markers or baseline. Report Before vs final only with clear protocol and limitations.
+
+## Final validation — paired Before vs selected A4 (2026-12-21)
+
+- Session [20261221_191431_975](measurements_raw/final-validation/20261221_191431_975/), [results.csv](measurements_raw/final-validation/20261221_191431_975/results.csv). Branch `feat/startup-final-validation`, HEAD/source reference `41e1f13`. Before frozen source `3491d29`, After A4 `41e1f13`. No additional runtime optimization.
+- Samsung Galaxy S25 Ultra / Android 16 / 12 GB RAM, ADB serial R5CY817B9HP (device specifications supplied by operator). Release builds, both distinct packages installed. Ten formal pairs with alternating AB/BA (5 each), one excluded validation pair. 8s log wait / 3s rest per launch, both apps force-stopped, no app-data clearing. Start timestamps confirm the exact alternating order.
+- Independent verification: 22/22 COLD/ok, 22 distinct app PIDs, exactly one package START/process/TTFR/TTI with matched marker PIDs and valid order; A4 has exactly one DONE and no FAILED/import deferral, Before has no deferred marker. All 11 A4 sums 574.5875411371776 within reference tolerance 0.001. All 20 formal CSV rows and TotalTime match recomputed raw log timestamps/launch files. Relevant lines checked via targeted searches across all 44 run/launch logs; previous turn read 30 full files including battery snapshots and part of raw logs. No excluded formal run.
+- APK metadata: [apk_begin.csv](measurements_raw/final-validation/20261221_191431_975/apk_begin.csv) and [apk_end.csv](measurements_raw/final-validation/20261221_191431_975/apk_end.csv) identical. Recorded local and installed SHA-256 match expected hashes at both endpoints: Before `1FA9C16FF47252C4F575682ACF2F31696C42CA03B00BAED37883EF5092FAFB17` (101,069,919 bytes), A4 `B3F70794F8A1A0FCD7A9114F8CF8C8624849152A23CF07C31B5F95FBB8E6FE7B` (101,070,435 bytes). Hash records verified; not independently rehashed on device. ABI/bundle size and exact historical build provenance not independently verified.
+- Battery 99% / USB powered / status 5 at endpoints; 35.8°C → 35.9°C, range 35.8–36.2°C across snapshots. Battery temperature, not SoC temperature. Operator attested both apps passed initial viewport, immediate/fast scroll and return-to-top smoke checks; no independent visual or input-latency test.
+
+### Per-pair results (ms)
+
+| Pair | Before TTFR | A4 TTFR | Before TTI | A4 TTI | Before TotalTime | A4 TotalTime | A4 DONE | A4 DONE−TTI |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 (excluded) | 356 | 225 | 386 | 265 | 369 | 240 | 303 | 38 |
+| 1 | 302 | 222 | 324 | 249 | 333 | 239 | 306 | 57 |
+| 2 | 283 | 234 | 306 | 261 | 311 | 250 | 306 | 45 |
+| 3 | 288 | 227 | 311 | 258 | 317 | 248 | 301 | 43 |
+| 4 | 314 | 253 | 338 | 279 | 344 | 272 | 330 | 51 |
+| 5 | 303 | 218 | 326 | 249 | 330 | 233 | 280 | 31 |
+| 6 | 333 | 229 | 355 | 273 | 370 | 245 | 311 | 38 |
+| 7 | 292 | 245 | 331 | 272 | 307 | 264 | 323 | 51 |
+| 8 | 293 | 220 | 316 | 261 | 328 | 237 | 314 | 53 |
+| 9 | 289 | 203 | 312 | 235 | 317 | 211 | 295 | 60 |
+| 10 | 288 | 227 | 310 | 254 | 315 | 244 | 304 | 50 |
+
+### Statistics, formal pairs only (ms)
+
+| Metric | Before median | Before mean | Before min–max | A4 median | A4 mean | A4 min–max |
+|---|---:|---:|---:|---:|---:|---:|
+| TTFR | 292.5 | 298.5 | 283–333 | 227 | 227.8 | 203–253 |
+| TTI | 320 | 322.9 | 306–355 | 259.5 | 259.1 | 235–279 |
+| TotalTime (reference) | 322.5 | 327.2 | 307–370 | 244.5 | 244.3 | 211–272 |
+| Deferred DONE | N/A | N/A | N/A | 306 | 307 | 280–330 |
+| DONE−TTI | N/A | N/A | N/A | 50.5 | 47.9 | 31–60 |
+
+### Primary final comparison (lower is better)
+
+| Metric | Difference of medians (Before−A4) | Median reduction | Median paired reduction | Paired min–max | Wins/losses/ties |
+|---|---:|---:|---:|---:|---:|
+| TTFR | 65.5 ms | 22.39% | 67 ms | 47–104 ms | 10/0/0 |
+| TTI | 60.5 ms | 18.91% | 59 ms | 45–82 ms | 10/0/0 |
+| TotalTime | 78 ms | 24.19% | 81.5 ms | 43–125 ms | 10/0/0 |
+
+**Decision: PASS by predeclared practical criteria; select A4 as the final After configuration for the seminar.** Both startup-proxy medians lower, each wins 10/10 matched pairs, all launches valid, operator smoke pass. Use these paired-session values as primary Before/After results; earlier A0–A4 numbers remain exploratory and separate. No claim of statistical significance or universal causal effect. Single physical device and session; background load and SoC temperature not fully controlled; this does not revalidate A4 versus A3 under matched conditions. TTFR/TTI are layout/timer proxies, not direct paint/input latency; synchronous deferred work completes median 50.5 ms after TTI and could still affect immediate responsiveness. Do not conflate DONE with TTI or claim the computation was eliminated. Demo, final commit and team integration remain pending.

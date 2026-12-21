@@ -203,6 +203,19 @@ Script giữ 1 validation + 10 cold start, 8s/3s, COLD/new PID, START/process/TT
 
 ---
 
+### Final Validation — Before và A4 xen kẽ
+
+Trên nhánh `feat/startup-final-validation`, giữ nguyên APK Before và A4 đã đo (hai package khác nhau). Không build lại nếu hash APK đang cài đúng; script bắt buộc khớp SHA256 đã ghi trong lịch sử, kiểm tra lại cuối phiên. Nếu không khớp hoặc không đọc được, dừng để xác minh, không bỏ kiểm tra. Mở cả hai app, xem viewport, cuộn ngay sau startup, cuộn nhanh và trở về đầu; chỉ tiếp tục nếu cả hai hoạt động đúng. Giữ cùng mức pin, USB, độ sáng/font scale, màn hình mở khóa, chế độ điện năng và app nền; nghỉ cho máy ổn định, không tương tác hoặc quay video trong phiên.
+
+```powershell
+cd D:\d
+& .\startup\docs\measure-final.ps1 -UiSmokePassed
+```
+
+Một cặp validation không tính + mười cặp đo chính thức, 5 cặp Before→A4 và 5 cặp A4→Before xen kẽ; 22 cold launches tổng cộng. 8s/3s; kiểm tra COLD, PID, marker, sum/DONE cho A4, không DONE ở Before. Lưu hash đầu/cuối và pin từng cặp, 20 dòng CSV tại `measurements_raw/final-validation/<session>/`; không sửa benchmark gốc. Đã chạy thành công tại phiên `20261221_191431_975`: 10 cặp hợp lệ, 2 lượt validation, hash đầu/cuối trùng theo metadata, 20/20 CSV khớp marker. Nếu lỗi ở các phiên sau phải lưu phiên thất bại, không bỏ run. Đánh giá median và chênh lệch theo cặp, yêu cầu hai median TTFR/TTI A4 thấp hơn và đa số cặp nhanh hơn cho từng metric, smoke pass. Đây là kiểm chứng thực dụng Before/A4, không thay thế đối chứng A3/A0 đồng điều kiện và không đo trực tiếp input latency. Quay demo sau benchmark.
+
+---
+
 ## 6. Tính kết quả từ log (PowerShell)
 
 Sau khi chạy đủ 10 lần ở mục 5, chạy block sau trong cùng terminal. Nếu dùng terminal mới, gán $OUTDIR bằng đường dẫn phiên đo in ở mục 5.

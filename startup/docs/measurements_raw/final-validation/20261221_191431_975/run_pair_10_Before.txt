@@ -1,0 +1,15 @@
+﻿--------- beginning of system
+         1797855521.000  2908  6708 W ActivityTaskManager: callingPackage for (uid=2000, pid=17191) has no WPC
+         1797855521.005  2908  6708 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797855521.023  2908  3039 I ActivityManager: Start proc 17205:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797855521.030  2908  6848 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797855521.043  2908  6783 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797855521.153 17205 17227 I ReactNativeJS: Running "main"
+         1797855521.293 17205 17227 I ReactNativeJS: [PERF] TTFR
+         1797855521.315 17205 17227 I ReactNativeJS: [PERF] TTI
+         1797855521.316  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=414969752888779 info=TransitionInfo{7de65b7 a=ActivityRecord{208209965 u0 com.ie307.startup.before/.MainActivity t1658} r=null d=true}
+         1797855521.318  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +315ms
+         1797855521.403  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797855521.404  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797855527.441  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

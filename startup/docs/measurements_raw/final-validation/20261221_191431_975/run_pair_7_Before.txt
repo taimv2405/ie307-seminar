@@ -1,0 +1,18 @@
+﻿--------- beginning of system
+         1797855438.274  2908  4469 W ActivityTaskManager: callingPackage for (uid=2000, pid=16064) has no WPC
+         1797855438.284  2908  4469 I ActivityTaskManager: Add Task{795b1b0 #1650 type=standard A=10495:com.ie307.startup.before} to hidden list because adding Task{294370a #1651 type=standard A=10495:com.ie307.startup.before}
+         1797855438.285  2908  4469 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.before/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797855438.303  2908  3039 I ActivityManager: Start proc 16076:com.ie307.startup.before/u0a495 for next-top-activity {com.ie307.startup.before/com.ie307.startup.before.MainActivity}
+         1797855438.305  2908  6862 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797855438.339  2908  4470 I ActivityManager: Changes in 10495 19 to 2, 0 to 511
+--------- beginning of main
+         1797855438.455 16076 16096 I ReactNativeJS: Running "main"
+         1797855438.577 16076 16096 I ReactNativeJS: [PERF] TTFR
+         1797855438.581  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=414887017930842 info=TransitionInfo{25b43e8 a=ActivityRecord{53995615 u0 com.ie307.startup.before/.MainActivity t1651} r=null d=true}
+         1797855438.581  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.before/.MainActivity for user 0: +307ms
+         1797855438.616 16076 16096 I ReactNativeJS: [PERF] TTI
+         1797855438.708  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797855438.709  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797855439.759  2908  3038 I ActivityManager: Changes in 10367 10 to 10, 0 to 384
+         1797855439.779  2908  6783 I ActivityManager: Changes in 10367 10 to 10, 384 to 0
+         1797855444.747  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
