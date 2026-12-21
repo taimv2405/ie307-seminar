@@ -1,0 +1,23 @@
+﻿--------- beginning of system
+         1797839789.876  2908  3669 W ActivityTaskManager: callingPackage for (uid=2000, pid=13058) has no WPC
+         1797839789.880  2908  3669 I ActivityTaskManager: Add Task{e4232af #1552 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{8506102 #1553 type=standard A=10497:com.ie307.startup.after}
+         1797839789.881  2908  3669 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797839789.900  2908  3039 I ActivityManager: Start proc 13070:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797839789.902  2908  6710 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797839789.916  2908  6848 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797839790.027 13070 13093 I ReactNativeJS: Running "main"
+         1797839790.059  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797839790.061  2908  6710 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797839790.144 13070 13093 I ReactNativeJS: [PERF] TTFR
+         1797839790.147  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=399238584401707 info=TransitionInfo{37305cd a=ActivityRecord{61653581 u0 com.ie307.startup.after/.MainActivity t1553} r=null d=true}
+         1797839790.148  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +271ms
+         1797839790.173 13070 13093 I ReactNativeJS: [PERF] TTI
+         1797839790.289  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797839790.290  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797839793.449  2908  3039 I ActivityManager: Start proc 13140:com.samsung.android.privacydashboard/u0a115 for content provider {com.samsung.android.privacydashboard/com.samsung.android.privacydashboard.provider.PermissionAccessInformationContentProvider}
+         1797839793.475  2908  6848 I ActivityManager: Changes in 10115 20 to 19, 0 to 384
+         1797839793.503  2908  6848 I ActivityManager: Changes in 10115 19 to 5, 384 to 400
+         1797839796.314  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256
+         1797839797.482  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797839797.485  2908  3669 I ActivityManager: Changes in 10346 11 to 19, 384 to 0

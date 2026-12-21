@@ -5,7 +5,7 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 | STT | Kịch bản / Màn hình | Kỹ thuật áp dụng | TTFR (ms) | TTI (ms) | Bundle Size (KiB) | Thiết bị / Môi trường | Ngày đo | Ghi chú |
 | :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | 1 | Baseline (App nặng), cold start | Chưa tối ưu (Gốc) | 289.5 | 314.0 | 3321.6 | Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB / Release | 2026-12-21 | 10/10 hợp lệ; TTFR 271–314 ms, TTI 301–335 ms |
-| | | | | | | | | |
+| 2 | A0 After Control | Chưa tối ưu | 290 | 312 | Chưa xác minh | Cùng thiết bị theo protocol | 2026-12-21 | 10/10 hợp lệ; TTFR 252–304, TTI 274–348 |
 
 ## Baseline — Cold start (2026-12-21)
 
@@ -51,3 +51,31 @@ Dùng để ghi lại kết quả Before / After cho báo cáo seminar.
 - Chênh lệch TTI − TTFR dao động 21–46 ms; giữ cả Run 5 và Run 10, không tự loại vì chậm hơn.
 - Android TotalTime là chỉ số tham khảo độc lập, không thay thế TTFR/TTI.
 - Bundle Size được báo cáo từ APK hiện có: 3321.59375 KiB; APK 96.3878 MiB. Nguồn gốc lịch sử chưa xác minh. Ghi điều kiện đo cho After và dùng cùng instrumentation; không khẳng định điều kiện lịch sử giống nhau.
+
+
+## A0.2 — After Control (2026-12-21)
+
+- Source commit `1192f99`; session [20261221_145617_603](measurements_raw/after/control/20261221_145617_603/). Package `com.ie307.startup.after`. 23 files inspected; all 11 launches COLD/ok, distinct PIDs, correct marker order; CSV matches raw timestamps for 10 formal runs. Warm-up 336/359 ms, TotalTime 366 ms excluded.
+- APK hash, actual ABI, bundle size, installed artifact identity and battery/thermal conditions not yet verified. Same device intended; no claim of statistical equivalence or measured optimization.
+
+| Run | TTFR (ms) | TTI (ms) | TotalTime (ms) |
+|---:|---:|---:|---:|
+| 1 | 263 | 292 | 271 |
+| 2 | 286 | 309 | 318 |
+| 3 | 301 | 327 | 334 |
+| 4 | 252 | 274 | 302 |
+| 5 | 267 | 300 | 330 |
+| 6 | 303 | 325 | 333 |
+| 7 | 295 | 317 | 322 |
+| 8 | 260 | 297 | 325 |
+| 9 | 294 | 315 | 322 |
+| 10 | 304 | 348 | 356 |
+
+| Metric | Median | Mean | Min | Max |
+|---|---:|---:|---:|---:|
+| TTFR | 290 | 282.5 | 252 | 304 |
+| TTI | 312 | 310.4 | 274 | 348 |
+| TotalTime | 323.5 | 321.3 | 271 | 356 |
+| TTI − TTFR | 24.5 | 27.9 | 21 | 44 |
+
+TTFR median +0.5 ms, TTI −2 ms versus Before; descriptive only. A0 is the comparison reference for independent optimization branches. TTFR/TTI remain proxies.

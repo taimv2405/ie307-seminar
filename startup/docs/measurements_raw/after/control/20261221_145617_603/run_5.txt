@@ -1,0 +1,18 @@
+﻿--------- beginning of system
+         1797839836.958  2908  7096 W ActivityTaskManager: callingPackage for (uid=2000, pid=13792) has no WPC
+         1797839836.963  2908  7096 I ActivityTaskManager: Add Task{874ec9b #1556 type=standard A=10497:com.ie307.startup.after} to hidden list because adding Task{d30de48 #1557 type=standard A=10497:com.ie307.startup.after}
+         1797839836.964  2908  7096 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ie307.startup.after/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+         1797839836.979  2908  3039 I ActivityManager: Start proc 13807:com.ie307.startup.after/u0a497 for next-top-activity {com.ie307.startup.after/com.ie307.startup.after.MainActivity}
+         1797839836.984  2908  4470 W ActivityManager: pid 2908 system sent binder code 14 with flags 1 and got error -32
+         1797839836.999  2908  6783 I ActivityManager: Changes in 10497 19 to 2, 0 to 511
+--------- beginning of main
+         1797839837.109 13807 13830 I ReactNativeJS: Running "main"
+         1797839837.231 13807 13830 I ReactNativeJS: [PERF] TTFR
+         1797839837.264 13807 13830 I ReactNativeJS: [PERF] TTI
+         1797839837.288  2908  3026 I ActivityTaskManager: done cause=notifyWindowsDrawn timestamp=399285725218876 info=TransitionInfo{a5420ae a=ActivityRecord{88676197 u0 com.ie307.startup.after/.MainActivity t1557} r=null d=true}
+         1797839837.293  2908  3022 I ActivityTaskManager: Displayed com.ie307.startup.after/.MainActivity for user 0: +330ms
+         1797839837.366  2908  3025 I ActivityManager: Changes in 10160 2 to 5, 511 to 440
+         1797839837.366  2908  4594 I ActivityManager: Changes in 10442 15 to 5, 256 to 400
+         1797839843.107  2908  3038 I ActivityManager: Changes in 10346 19 to 11, 0 to 384
+         1797839843.109  2908  6868 I ActivityManager: Changes in 10346 11 to 19, 384 to 0
+         1797839843.378  2908  3037 I ActivityManager: Changes in 10442 5 to 15, 400 to 256

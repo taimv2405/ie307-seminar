@@ -4,8 +4,8 @@
 | :--- | :--- | :--- |
 | **Giai đoạn 1: Cơ sở lý thuyết và đo lường baseline** | Đã đo baseline | Phiên cold start 20261221_113544_437: 10/10 hợp lệ, median TTFR 289,5 ms, TTI 314 ms. Đã ghi MEASUREMENTS.md; thiết bị Samsung Galaxy S25 Ultra / Android 16 / RAM 12 GB; Bundle Size đã ghi theo báo cáo Claude; điều kiện lịch sử chưa biết. |
 | **Giai đoạn 2: Xây kịch bản app nặng** | Đã hoàn thành | Scaffold heavy app: `_layout.tsx` có 13 side-effect imports + 500k loop; `index.tsx` FlatList 500 items + nested text; log `[PERF] TTFR`/`[PERF] TTI`. Type check pass; không thêm runtime dependency. |
-| **Giai đoạn 3: Phân tích và tìm điểm nghẽn** | Conditional PASS — chờ freeze | Thống kê PASS; chưa commit/tag. Người dùng đã phê duyệt giữ ESLint; chờ commit/tag. |
-| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | Chưa bắt đầu | |
+| **Giai đoạn 3: Phân tích và tìm điểm nghẽn** | PASS — frozen | Before 3491d29, tag startup-baseline-v1; A1.0 analysis reviewed with corrections. |
+| **Giai đoạn 4: Áp dụng kỹ thuật tối ưu** | A0 control measured | Commit 1192f99; TTFR 290 ms, TTI 312 ms; chưa tối ưu. |
 | **Giai đoạn 5: Đánh giá, báo cáo và demo** | Chưa bắt đầu | |
 
 ## Quyết định đã chốt
@@ -28,9 +28,9 @@
 
 ## Việc tiếp theo
 
-1. Phê duyệt freeze baseline; ghi điều kiện thực nghiệm cho các phiên tiếp theo.
-2. Phân tích điểm nghẽn và chốt kỹ thuật tối ưu thứ nhất.
-3. Tạo bản after với cùng instrumentation; đo 10 lần theo protocol trên cùng thiết bị.
+1. Hoàn thiện metadata APK/ABI và điều kiện đo A0 nếu có bằng chứng.
+2. Commit raw A0 và tài liệu; tạo nhánh A1 riêng từ control.
+3. Thử một kỹ thuật deferred imports, giữ workload và kiểm tra readiness.
 
 ## Quy tắc về package
 
@@ -75,3 +75,9 @@ Xem `startup/CLAUDE.md`.
 - Người dùng đã phê duyệt giữ hai dev dependencies ESLint và tiếp tục freeze; chờ thực hiện commit/tag. Không stage `.ai-bridge/`, APK, keystore, cache hay build outputs; rà soát raw logs trước staging.
 
 - Review handoff freeze: Claude dừng đúng do chưa duyệt ESLint, nhưng ghi Frozen trước commit/tag. ChatGPT sửa lại trạng thái; HEAD vẫn f447363, chưa có After.
+
+
+## A0.2 review (2026-12-21)
+
+- Before frozen at `3491d29` / `startup-baseline-v1`; After control committed at `1192f99`, independently confirmed by workspace Git status. Earlier pending statements are historical.
+- A0 session `measurements_raw/after/control/20261221_145617_603`: 10/10 valid, median TTFR 290 ms (252–304), TTI 312 ms (274–348). Raw logs independently reviewed; no outlier removal. APK/ABI/thermal metadata pending. No optimization implemented yet.

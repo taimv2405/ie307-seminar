@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 Scope: `startup/before`
-Status: **CONDITIONAL PASS — ESLint approved; awaiting Git commit/tag**
+Status: **FROZEN — Git tag verified; artifact provenance limitations remain**
 
 ## 1. Artifact Provenance
 - **File:** `startup/before/android/app/build/outputs/apk/release/app-release.apk`
@@ -38,12 +38,12 @@ Independently recomputed from raw logs `run_1.txt` to `run_10.txt`:
 - **Tracking:** Monitor deferred workload and functional readiness to avoid "fake" TTI improvement.
 
 ## 5. Summary
-Statistics independently recomputed and PASS. Artifact sizes and identity are reported by Claude, not independently verified from APK bytes. Static bottleneck hypotheses are not profiling results. Conditional acceptance for seminar scope, user approved continuation with existing limitations; Git freeze pending. No source, configuration, dependency or raw log edits in this documentation review.
+Statistics independently recomputed and PASS. Artifact sizes and identity are reported by Claude, not independently verified from APK bytes. Static bottleneck hypotheses are not profiling results. Conditional acceptance for seminar scope, user approved continuation with existing limitations; Git freeze subsequently verified at 3491d29. No source, configuration, dependency or raw log edits in this documentation review.
 
 ## 6. Configuration snapshot and freeze gate
 
 Current files inspected (not proof of historical build): Expo manifest ~58.1.4, RN 0.88.2, React 19.3.0, Expo Router ~58.1.1; Hermes and New Architecture enabled; React Compiler enabled; release R8 minification enabled, resource shrinking default false, debug signing for local testing, Expo export:embed, bundle compression default false. Gradle properties list four ABIs; actual APK ABI set and CLI overrides UNKNOWN. Exact resolved Hermes/Metro versions and historical build command not verified. Preserve lockfile and current settings; record actual versions and ABI for next build. Current generated build.gradle no longer contains earlier CMake staging override; do not assume historical native configuration matches current files.
 
-Git HEAD f447363; existing source and ESLint manifest/lockfile changes predate this review. ChatGPT independently reran npx tsc --noEmit and npm run lint in the preceding review; both exit 0. Review and stage only intended startup source/config/docs and relevant raw evidence after approval; exclude .ai-bridge, build outputs, APK and keystore. No commit/tag yet; do not label baseline frozen until Git evidence exists.
+Git HEAD f447363; existing source and ESLint manifest/lockfile changes predate this review. ChatGPT independently reran npx tsc --noEmit and npm run lint in the preceding review; both exit 0. Review and stage only intended startup source/config/docs and relevant raw evidence after approval; exclude .ai-bridge, build outputs, APK and keystore. At the time of that review no commit/tag existed. Subsequent workspace verification confirmed 3491d29 and startup-baseline-v1.
 
 User explicitly approved retaining eslint ^9.0.0 and eslint-config-expo ~58.0.4 and proceeding with freeze. No other dependency changes authorized.
